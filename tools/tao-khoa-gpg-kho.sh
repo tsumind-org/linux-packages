@@ -13,7 +13,7 @@
 set -euo pipefail
 umask 077
 
-REPO="${REPO:-tsudev-org/linux-packages}"
+REPO="${REPO:-tsumind-org/linux-packages}"
 ENV_NAME="${ENV_NAME:-packages}"
 KEYHOME="${KEYHOME:-$HOME/.tsudev-pkg-gpg}"
 PUBOUT="${PUBOUT:-$HOME/projects/linux-packages/keys}"

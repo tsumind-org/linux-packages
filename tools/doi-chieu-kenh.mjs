@@ -5,9 +5,9 @@
 //   GITHUB_TOKEN=... node tools/doi-chieu-kenh.mjs   # tránh giới hạn 60 lượt/giờ của API ẩn danh
 //
 // Kiểm:
-//   - Scoop (tsudev-org/scoop-bucket): mỗi manifest có `url` + `hash` - url trỏ đúng một tệp của một Release có thật,
+//   - Scoop (tsumind-org/scoop-bucket): mỗi manifest có `url` + `hash` - url trỏ đúng một tệp của một Release có thật,
 //     hash bằng digest SHA-256 GitHub ghi cho tệp đó, và Release đó là bản MỚI NHẤT của repo app.
-//   - Homebrew (tsudev-org/homebrew-tap): như trên cho từng cặp url/sha256 của cask (nội suy #{version}).
+//   - Homebrew (tsumind-org/homebrew-tap): như trên cho từng cặp url/sha256 của cask (nội suy #{version}).
 //   - APT/RPM (pkg.tsudev.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
 //     trong `files` trả 200. (Gói deb/rpm được DỰNG LẠI bằng nfpm từ tệp Release đã kiểm sha256 lúc dựng - xem
 //     tools/dung_kho.py build_one - nên sha256 của .deb không so được với tệp Release; ở đây chỉ canh độ trễ.)
@@ -106,7 +106,7 @@ async function kiemTep(url, sha) {
 }
 
 async function scoop() {
-  const ds = await get(`${API}/repos/tsudev-org/scoop-bucket/contents/bucket`);
+  const ds = await get(`${API}/repos/tsumind-org/scoop-bucket/contents/bucket`);
   for (const f of ds.filter((x) => x.name.endsWith('.json'))) {
     const goi = f.name.replace(/\.json$/, '');
     const m = await get(f.download_url);
@@ -142,7 +142,7 @@ async function scoop() {
 }
 
 async function homebrew() {
-  const ds = await get(`${API}/repos/tsudev-org/homebrew-tap/contents/Casks`);
+  const ds = await get(`${API}/repos/tsumind-org/homebrew-tap/contents/Casks`);
   for (const f of ds.filter((x) => x.name.endsWith('.rb'))) {
     const goi = f.name.replace(/\.rb$/, '');
     const rb = await get(f.download_url, { json: false });

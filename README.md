@@ -98,7 +98,7 @@ khối "Cài bằng lệnh" - không gõ tay tên gói, nên không bao giờ hi
 
 1. Repo sản phẩm phát hành tệp `…-linux-x64.tar.gz` (và/hoặc `arm64`) kèm `SHA256SUMS`.
 2. `packaging/package.json` có `assets.linux-x64` (`kind: "tar"`), khối `linux` (lệnh, `.desktop`, phụ thuộc deb/rpm)
-   và `apt`, `rpm` trong `planned` - xem `tsudev-org/lotus-share`.
+   và `apt`, `rpm` trong `planned` - xem `tsumind-org/lotus-share`.
 3. Thêm repo vào `products.json`, mở PR: CI cài thử trên 5 bản phân phối. Merge xong chuyển `apt`, `rpm` từ
    `planned` sang `channels` ở repo sản phẩm để website hiện lệnh cài.
 
@@ -106,5 +106,5 @@ khối "Cài bằng lệnh" - không gõ tay tên gói, nên không bao giờ hi
 
 Công cụ trong repo này: Apache-2.0. Mỗi gói giữ giấy phép của sản phẩm gốc (trường `License` / `license` trong gói).
 Bản phân phối lại phải giữ `NOTICE` (Apache-2.0 điều 4(d)). Tên và logo tsudev là nhãn hiệu, không nằm trong giấy phép:
-xem [TRADEMARKS.md](https://github.com/tsudev-org/tsudev/blob/main/TRADEMARKS.md). PR chạm `LICENSE`, `NOTICE`, `keys/` hoặc
+xem [TRADEMARKS.md](https://github.com/tsumind-org/tsumind/blob/main/TRADEMARKS.md). PR chạm `LICENSE`, `NOTICE`, `keys/` hoặc
 xoá dòng bản quyền cần chủ sở hữu phê duyệt (check `Bảo vệ bản quyền`, xem `AGENTS.md`).

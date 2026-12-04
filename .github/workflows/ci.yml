@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   worker:
-    name: Worker pkg.tsudev.com (kiem don vi + dong goi)
+    name: Worker pkg.tsumind.com (kiem don vi + dong goi)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,13 +22,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Khoa khop ghim trong install.sh cua tsudev.com
+      - name: Khoa khop ghim trong install.sh cua tsumind.com
         run: tools/kiem-ghim-khoa.sh
       - name: Cai cong cu
         run: tools/cai-cong-cu.sh
       - name: Tao khoa ky tam
         run: |
-          gpg --batch --passphrase '' --quick-generate-key "tsudev CI test <ci@invalid>" rsa3072 sign 1d
+          gpg --batch --passphrase '' --quick-generate-key "TsuMIND CI test <ci@invalid>" rsa3072 sign 1d
           echo "FPR=$(gpg --with-colons --list-keys ci@invalid | awk -F: '/^fpr:/{print $10; exit}')" >> "$GITHUB_ENV"
       - name: Dung kho
         env:
@@ -36,9 +36,9 @@ jobs:
         run: python3 tools/dung_kho.py build --out site --key "$FPR"
       - name: Kiem chu ky sieu du lieu
         run: |
-          gpgv --keyring site/tsudev-archive-keyring.gpg site/apt/dists/stable/InRelease
-          gpgv --keyring site/tsudev-archive-keyring.gpg site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
-          rpm --import site/tsudev-archive-keyring.asc 2>/dev/null || sudo rpm --import site/tsudev-archive-keyring.asc
+          gpgv --keyring site/tsumind-archive-keyring.gpg site/apt/dists/stable/InRelease
+          gpgv --keyring site/tsumind-archive-keyring.gpg site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
+          rpm --import site/tsumind-archive-keyring.asc 2>/dev/null || sudo rpm --import site/tsumind-archive-keyring.asc
           for f in $(find site/rpm -name '*.rpm'); do rpm -K "$f" | tee /dev/stderr | grep -q 'digests signatures OK'; done
           python3 tools/dung_kho.py check-catalog --site site
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -78,11 +78,11 @@ jobs:
           sleep 2
           bash tools/kiem-cai.sh "${{ matrix.kind }}" http://localhost:8080 $(cat site/packages.txt)
       - name: Nang cap tu kho dang phat hanh (doi ten goi)
-        # Cai ten cu tu https://pkg.tsudev.com roi nang cap len kho vua dung: `apt upgrade` / `dnf upgrade`
+        # Cai ten cu tu https://pkg.tsumind.com roi nang cap len kho vua dung: `apt upgrade` / `dnf upgrade`
         # phai tu chuyen sang ten moi (goi chuyen tiep / Obsoletes) - dung duong may nguoi dung da cai di.
         run: |
           if [ -s site/chuyen-tiep.txt ]; then
-            NANG_CAP_TU=https://pkg.tsudev.com bash tools/kiem-cai.sh "${{ matrix.kind }}" http://localhost:8080
+            NANG_CAP_TU=https://pkg.tsumind.com bash tools/kiem-cai.sh "${{ matrix.kind }}" http://localhost:8080
           fi
 
   cai-thu-arm64:

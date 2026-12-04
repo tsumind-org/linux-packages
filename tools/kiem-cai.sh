@@ -13,6 +13,10 @@ pkgs=("$@")
 # Kho dang phat hanh co the con theo ten tep cu (TMNC-EXCEPTION: truoc lan xuat ban dau tien sau khi doi ten).
 ten_kho() { curl -fsI "$1/tsumind-archive-keyring.gpg" >/dev/null 2>&1 && echo tsumind || echo tsudev; }
 
+# Loi da biet cua goi DONG BANG (products.json dongBang, ADR-0009): khong duoc phat hanh ban sua. Dang "<goi>:<thu vien>".
+#   tsudev-files 2.4.x khong khai bao libxkbcommon; Fedora 45 khong con keo theo. May co giao dien do hoa thuong da co san.
+THIEU_DA_BIET="tsudev-files:libxkbcommon.so.0"
+
 kiem_goi() {
   local p=$1 exe lib
   [ -x "/usr/bin/$p" ] || { echo "LOI: thieu /usr/bin/$p"; exit 1; }
@@ -24,10 +28,14 @@ kiem_goi() {
   # Kiem HET roi moi dung: bao du danh sach thu vien thieu (de repo san pham sua phu thuoc mot lan).
   local thieu=""
   for lib in "$exe" $(find "$(dirname "$exe")" -name '*.so' ! -name 'libdartjni.so' ! -name 'libcoreclrtraceptprovider.so'); do
-    if LD_LIBRARY_PATH="$(dirname "$exe")/lib" ldd "$lib" | grep 'not found'; then
-      echo "LOI: $lib thieu thu vien"
-      thieu+=" $(LD_LIBRARY_PATH="$(dirname "$exe")/lib" ldd "$lib" | awk '/not found/{print $1}' | tr '\n' ' ')"
-    fi
+    local so
+    for so in $(LD_LIBRARY_PATH="$(dirname "$exe")/lib" ldd "$lib" | awk '/not found/{print $1}'); do
+      if [[ " $THIEU_DA_BIET " == *" $p:$so "* ]]; then
+        echo "CANH BAO: $lib thieu $so (goi dong bang, khong sua duoc - xem THIEU_DA_BIET)"
+      else
+        echo "LOI: $lib thieu $so"; thieu+=" $so"
+      fi
+    done
   done
   if [ -n "$thieu" ]; then
     echo "LOI: $p thieu thu vien he thong (khai bao vao linux.deb/rpm.depends):$(tr ' ' '\n' <<<"$thieu" | sort -u | tr '\n' ' ')"

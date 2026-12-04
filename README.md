@@ -1,5 +1,7 @@
 # linux-packages - kho APT/RPM `pkg.tsumind.com`
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17474/badge)](https://www.bestpractices.dev/projects/17474)
+
 Kho gói Linux chính thức của TsuMIND (`tsumind-standards/docs/PACKAGING.md` mục 5). Gói `.deb` / `.rpm` dựng bằng
 [nfpm](https://nfpm.goreleaser.com) từ **chính tệp Linux đã phát hành** trên GitHub Releases của từng sản phẩm
 (không build lại), kiểm SHA-256 với tệp tổng kiểm của Release trước khi đóng gói, ký GPG, lưu trên Cloudflare R2.

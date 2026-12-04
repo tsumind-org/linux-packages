@@ -4,13 +4,15 @@
 
 ## Chờ chủ dự án
 
-- Ủy quyền nộp hồ sơ OpenSSF 17474 (linux-packages) sau khi PR Phase HH gộp - ADR-0012 mục 2.5.
+- (không có)
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] Phase HH: chỉ còn nộp hồ sơ 17474 + gắn huy hiệu. Phase KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
+- [ ] Phase KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - Phase HH xong: PR #40 gộp qua `duyet-pr.py` (ADR-0020); chủ dự án nộp hồ sơ OpenSSF 17474, đạt `passing` 100%, gắn huy hiệu.
 
 - 04/12/2026 - Phase HH: Kế hoạch huy hiệu, `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh của README, hồ sơ OpenSSF 17474 (điền thử 100%).
   Sửa `day-len-r2.sh` gắn nhầm kiểu `application/pgp-keys` cho `Release.gpg`, kèm test. Phiếu LO-0013 (tên gói `tsumind-<ten>` trong

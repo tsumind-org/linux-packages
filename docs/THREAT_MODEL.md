@@ -24,4 +24,4 @@ dùng và không có đăng nhập.
 | `Pinned-Dependencies` | Đã sửa ở PR workflow (`docs/PLAN.md` Phase LP2) |
 | `SAST` | CodeQL chạy mọi PR, điểm tăng dần |
 | `Code-Review`, `Branch-Protection` | Phiên điều phối áp ruleset theo ADR-0011 |
-| `CII-Best-Practices` | Hồ sơ 17474 (Phase HH), tự hết sau khi nộp |
+| `CII-Best-Practices` | Đạt passing (hồ sơ 17474, 04/12/2026); Scorecard cập nhật ở lần quét kế |

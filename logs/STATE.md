@@ -4,9 +4,10 @@
 
 ## Chờ chủ dự án
 
+- [OWNER] **Hủy, ĐỪNG duyệt** lượt `xuat-ban` `45203674595` (23/11). Nó chặn cả hàng đợi và chạy mã cũ, sẽ xoá gói TsuFiles Linux khỏi kho.
 - [OWNER] Duyệt Environment `packages` cho lượt `xuat-ban` `47337042729` (ký kho với địa chỉ và tên tệp mới). Không thêm, không bớt gói nào.
 - [OWNER] Từ chối lượt `worker` `47333300242` (mã cũ, sẽ gỡ `security.txt`). Lượt `47337042681` giống bản đang chạy, duyệt để thử token CI.
-- [OWNER] Duyệt PR workflow (`ci/ten-tsumind-can-duyet`) bằng `nguyentrangtinhsu`, sau bước trên. Check `Bảo vệ bản quyền` đòi.
+- [OWNER] Duyệt PR #39 (workflow) bằng `nguyentrangtinhsu`, sau bước trên. Check `Bảo vệ bản quyền` đòi.
 - [OWNER] Secret `CLOUDFLARE_API_TOKEN` của Environment `packages` cần quyền Workers Scripts:Edit, Workers Routes:Edit và DNS:Edit ở zone `tsumind.com`.
   Chưa xác nhận được. Thiếu thì `worker.yml` sẽ lỗi khi triển khai.
 

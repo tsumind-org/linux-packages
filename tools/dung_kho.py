@@ -293,7 +293,7 @@ def build_transitional(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> No
         "maintainer": MAINTAINER, "vendor": "TsuMIND", "homepage": m["homepage"], "license": m["license"],
         "description": f"transitional package - renamed to {new}\n"
                        f"This package moves existing installations to {new}. It can be removed safely.",
-        "mtime": datetime.fromisoformat(p["published"].replace("Z", "+00:00")).isoformat(),
+        "mtime": datetime.fromisoformat(p["published"]).isoformat(),
         "depends": [f"{new} (>= {p['version']}-{p['revision']})"],
         "section": "oldlibs", "priority": "optional",
     }
@@ -352,7 +352,7 @@ def build_one(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> None:
     if lx.get("icon") and (root / lx["icon"]).is_file():
         contents.append({"src": str(root / lx["icon"]),
                          "dst": f"/usr/share/icons/hicolor/512x512/apps/{m['name']}.png", "file_info": {"mode": 0o644}})
-    mtime = datetime.fromisoformat(p["published"].replace("Z", "+00:00")).isoformat()
+    mtime = datetime.fromisoformat(p["published"]).isoformat()
     cfg = {
         "name": m["name"], "arch": p["deb_arch"], "platform": "linux",
         "version": p["version"], "release": p["revision"], "version_schema": "none",
@@ -421,8 +421,8 @@ def rpm_sign(out: Path, key: str, rebuilt: list[Path]) -> None:
     if not rebuilt:
         return
     run(["rpmsign", "--define", f"_gpg_name {key}", "--define", "_gpg_digest_algo sha512",
-         "--define", "__gpg_sign_cmd %{__gpg} gpg --batch --no-verbose --no-armor --pinentry-mode loopback "
-         "--passphrase '' --digest-algo sha512 -u %{_gpg_name} -sbo %{__signature_filename} %{__plaintext_filename}",
+         "--define", ("__gpg_sign_cmd %{__gpg} gpg --batch --no-verbose --no-armor --pinentry-mode loopback "
+                      "--passphrase '' --digest-algo sha512 -u %{_gpg_name} -sbo %{__signature_filename} %{__plaintext_filename}"),
          "--addsign", *map(str, rebuilt)])
 
 
@@ -444,7 +444,8 @@ def publish_keys(out: Path, key: str) -> None:
     pub = kd / f"{TEN_KHOA_CU}.gpg"
     shown = ""
     if pub.exists():
-        shown = subprocess.run(["gpg", "--show-keys", "--with-colons", str(pub)], capture_output=True, text=True).stdout
+        shown = subprocess.run(["gpg", "--show-keys", "--with-colons", str(pub)],
+                               capture_output=True, text=True, check=False).stdout
     for duoi, kieu in (("gpg", []), ("asc", ["--armor"])):
         moi = out / f"{TEN_KHOA}.{duoi}"
         if f"fpr:::::::::{key.upper()}:" in shown:
@@ -483,8 +484,8 @@ CATALOG_SCHEMA = 1
 LENH_THEM_KHO = {
     "apt": [
         f"curl -fsSL {BASE_URL}/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null",
-        f'echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] {BASE_URL}/apt stable main"'
-        " | sudo tee /etc/apt/sources.list.d/tsumind.list",
+        (f'echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] {BASE_URL}/apt stable main"'
+         " | sudo tee /etc/apt/sources.list.d/tsumind.list"),
         "sudo apt update",
     ],
     "dnf": [f"sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo {BASE_URL}/rpm/tsumind.repo"],
@@ -592,7 +593,7 @@ def collect(args) -> tuple[list[dict], list[dict]]:
 
 
 def cmd_plan(args) -> None:
-    products, plan = collect(args)
+    _products, plan = collect(args)
     files = sorted(f for p in plan for f in pkg_paths(p))
     Path(args.out).write_text(json.dumps({"files": files}, indent=1) + "\n")
     log(f"{len(files)} goi")

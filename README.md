@@ -4,6 +4,13 @@ Kho gói Linux chính thức của TsuMIND (`tsumind-standards/docs/PACKAGING.md
 [nfpm](https://nfpm.goreleaser.com) từ **chính tệp Linux đã phát hành** trên GitHub Releases của từng sản phẩm
 (không build lại), kiểm SHA-256 với tệp tổng kiểm của Release trước khi đóng gói, ký GPG, lưu trên Cloudflare R2.
 
+_English: the official APT/RPM repository for TsuMIND apps on Linux, served at `https://pkg.tsumind.com`. Packages are made from the Linux
+files already published in each app's GitHub Release (checked against its SHA-256 sums, never rebuilt), and the packages and repository
+metadata are signed with GPG. Add the repository with the commands below, then `apt install` / `dnf install` the package. Linux builds
+other than Lotus Share are paused, so those packages stay installable but get no new versions for now.
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security policy](SECURITY.md) ·
+[Report a vulnerability](https://github.com/tsumind-org/linux-packages/security/advisories/new)._
+
 ## Cài đặt
 
 Debian, Ubuntu, Mint:

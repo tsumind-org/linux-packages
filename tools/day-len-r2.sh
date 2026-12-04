@@ -5,6 +5,24 @@
 # Tep trung SHA-256 voi manifest dang phat hanh thi bo qua. Loi bat ky -> dung ngay (khong day chi muc tro toi tep thieu).
 #   Bat buoc: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (token R2 "Object Read & Write" cho bucket).
 set -euo pipefail
+
+# Kieu noi dung theo duoi tep. `day-len-r2.sh --loai <tep>` chi in kieu (dung trong tools/test_dung_kho.py).
+loai() {
+  case "$1" in
+    *.deb) echo "application/vnd.debian.binary-package" ;;
+    *.rpm) echo "application/x-rpm" ;;
+    */Release.gpg) echo "application/pgp-signature" ;;  # chu ky tach roi: truoc *.gpg
+    *.gpg|*keyring.asc) echo "application/pgp-keys" ;;
+    *.asc) echo "application/pgp-signature" ;;
+    *.gz) echo "application/gzip" ;;
+    *.xml) echo "application/xml" ;;
+    *.json) echo "application/json" ;;
+    *.html) echo "text/html; charset=utf-8" ;;
+    *) echo "text/plain; charset=utf-8" ;;
+  esac
+}
+if [ "${1:-}" = --loai ]; then loai "${2:?tep}"; exit 0; fi
+
 site=${1:?thu muc kho}
 BUCKET=${BUCKET:-pkg-tsudev}
 BASE=${BASE:-https://pkg.tsumind.com}
@@ -19,20 +37,6 @@ cd "$site"
 
 curl -fsSL "$BASE/manifest.json" -o /tmp/manifest-cu.json 2>/dev/null || echo '{"all":[],"sha256":{}}' > /tmp/manifest-cu.json
 
-loai() {
-  case "$1" in
-    *.deb) echo "application/vnd.debian.binary-package" ;;
-    *.rpm) echo "application/x-rpm" ;;
-    *.gpg) echo "application/pgp-keys" ;;
-    *keyring.asc) echo "application/pgp-keys" ;;
-    *.asc|*/Release.gpg) echo "application/pgp-signature" ;;
-    *.gz) echo "application/gzip" ;;
-    *.xml) echo "application/xml" ;;
-    *.json) echo "application/json" ;;
-    *.html) echo "text/html; charset=utf-8" ;;
-    *) echo "text/plain; charset=utf-8" ;;
-  esac
-}
 
 put() {
   local f=$1 cc i

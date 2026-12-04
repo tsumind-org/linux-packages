@@ -29,7 +29,10 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase HH - Kế hoạch huy hiệu (phiếu HH1, HD4R, hạn 10/12/2026)
 
-- [ ] Lập bảng `## Kế hoạch huy hiệu` và hồ sơ OpenSSF Best Practices, mẫu ở `homebrew-tap`.
+- [x] Lập bảng `## Kế hoạch huy hiệu` (cuối tệp này).
+- [x] Hồ sơ `docs/certification/openssf-best-practices.{json,md}`; thêm `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh của README;
+      ruff và shellcheck 0 cảnh báo (sửa kiểu nội dung `Release.gpg` khi đẩy R2, kèm test). Tạo hồ sơ 17474, điền thử đạt 100% (04/12/2026).
+- [ ] Nộp hồ sơ 17474 sau khi PR gộp, khi chủ dự án ủy quyền (ADR-0012 mục 2.5); gắn huy hiệu vào README.
 
 ## Phase DUY - Nâng cổng bản quyền lên bản chuẩn (phiếu DUY1R)
 
@@ -38,3 +41,16 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 ## Phase WEB - Trang kho (phiếu SEC2, UI2, AV1)
 
 - [ ] Trang `/security`, rà giao diện trang chính, kiểm tên miền trên VirusTotal và Safe Browsing.
+
+## Kế hoạch huy hiệu
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | đang soạn: điền thử 100% (17474), chờ nộp ⇒ passing ⇒ silver | `docs/certification/openssf-best-practices.md` | nộp 18/12/2026; silver 31/03/2027 | agent (👤 ủy quyền nộp) |
+| C2 | OpenSSF Scorecard | đang chạy (`scorecard.yml`) | `docs/THREAT_MODEL.md` mục 2 | theo lịch | agent |
+| C3 | Chữ ký bản phát hành | không áp dụng: repo không có Release (gói và siêu dữ liệu kho đã ký GPG) | `README.md` mục "Khóa và bí mật" | - | - |
+| C9 | Search Console + Bing | không áp dụng: `pkg.tsumind.com` là kho gói, không phải website sản phẩm | - | - | - |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+
+C4-C8 dành cho app Windows và Android nên không áp dụng cho kho gói Linux. Linux đang dừng (ADR-0009) nên không lập hồ sơ nền tảng mới.

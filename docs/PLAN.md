@@ -38,7 +38,9 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase DUY - Nâng cổng bản quyền lên bản chuẩn (phiếu DUY1R)
 
-- [ ] PR riêng, chủ dự án duyệt.
+- [x] Chép nguyên văn bản chuẩn (`.mjs`, test, 2 workflow), thêm `doi_ten_duoc_phep`, giữ `keys/`; test riêng ở
+      `scripts/bao-ve-ban-quyen-rieng.test.mjs` (chạy trong `ci.yml`). 28/28 test đạt, `check-standards.sh` 5d đạt.
+- [ ] PR riêng gộp (làn C, ADR-0020).
 
 ## Phase WEB - Trang kho (phiếu SEC2, UI2, AV1)
 

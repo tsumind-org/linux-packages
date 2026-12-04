@@ -26,6 +26,8 @@ jobs:
         run: tools/kiem-ghim-khoa.sh
       - name: Kiem don vi cong cu dung kho
         run: python3 tools/test_dung_kho.py
+      - name: Kiem rieng cong bao ve ban quyen (keys/)
+        run: node --test scripts/bao-ve-ban-quyen-rieng.test.mjs
       - name: Cai cong cu
         run: tools/cai-cong-cu.sh
       - name: Tao khoa ky tam

@@ -1,7 +1,7 @@
 name: xuat-ban
 # Moi gio (va khi doi main): so goi can co voi kho dang phat hanh (buoc kiem chi doc API, vai giay). Co ban moi -> job `xuat-ban`
 # chay trong Environment `packages` (CAN CHU PROJECT DUYET), ky bang khoa con, day len R2, roi cai
-# THAT tu https://pkg.tsudev.com. Hong -> mo Issue.
+# THAT tu https://pkg.tsumind.com. Hong -> mo Issue.
 on:
   push:
     branches: [main]
@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 tools/dung_kho.py plan --out moi.json
-          curl -fsSL https://pkg.tsudev.com/manifest.json -o cu.json || echo '{"files":[]}' > cu.json
+          curl -fsSL https://pkg.tsumind.com/manifest.json -o cu.json || echo '{"files":[]}' > cu.json
           if [ "${{ github.event_name }}" != schedule ] || ! python3 -c 'import json,sys; sys.exit(json.load(open("moi.json"))["files"] != json.load(open("cu.json"))["files"])'; then
             echo "can=true" >> "$GITHUB_OUTPUT"; echo "Can xuat ban"
           else
@@ -45,7 +45,7 @@ jobs:
           fi
 
   xuat-ban:
-    name: Ky va day len pkg.tsudev.com
+    name: Ky va day len pkg.tsumind.com
     needs: kiem
     # Chua co khoa (vars.PKG_GPG_FINGERPRINT rong) thi khong xuat ban.
     if: needs.kiem.outputs.can == 'true' && vars.PKG_GPG_FINGERPRINT != ''
@@ -53,7 +53,7 @@ jobs:
     environment: packages
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Khoa khop ghim trong install.sh cua tsudev.com
+      - name: Khoa khop ghim trong install.sh cua tsumind.com
         run: tools/kiem-ghim-khoa.sh
       - name: Cai cong cu
         run: tools/cai-cong-cu.sh
@@ -72,12 +72,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           FPR: ${{ vars.PKG_GPG_FINGERPRINT }}
         run: |
-          python3 tools/dung_kho.py build --out site --key "$FPR" --reuse-from https://pkg.tsudev.com
-          cmp keys/tsudev-archive-keyring.gpg site/tsudev-archive-keyring.gpg
+          python3 tools/dung_kho.py build --out site --key "$FPR" --reuse-from https://pkg.tsumind.com
+          cmp keys/tsudev-archive-keyring.gpg site/tsumind-archive-keyring.gpg
           python3 -c 'import json,sys; sys.exit(json.load(open("site/catalog.json"))["key"]["fingerprint"] != sys.argv[1].upper())' "$FPR" \
             || { echo "catalog.json ghi sai van tay khoa"; exit 1; }
-          gpgv --keyring site/tsudev-archive-keyring.gpg site/apt/dists/stable/InRelease
-          gpgv --keyring site/tsudev-archive-keyring.gpg site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
+          gpgv --keyring site/tsumind-archive-keyring.gpg site/apt/dists/stable/InRelease
+          gpgv --keyring site/tsumind-archive-keyring.gpg site/rpm/repodata/repomd.xml.asc site/rpm/repodata/repomd.xml
       - name: Day len R2
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -89,7 +89,7 @@ jobs:
         run: rm -rf ~/.gnupg
 
   kiem-cai-that:
-    # Cai THAT tu https://pkg.tsudev.com tren du 5 ban phan phoi nhu CI cua PR, va tren may ARM64 (chi goi co
+    # Cai THAT tu https://pkg.tsumind.com tren du 5 ban phan phoi nhu CI cua PR, va tren may ARM64 (chi goi co
     # ban arm64 - doc tu catalog.json dang phat hanh).
     name: Cai that ${{ matrix.image }} ${{ matrix.runner == 'ubuntu-24.04-arm' && 'arm64' || '' }}
     needs: xuat-ban
@@ -106,7 +106,7 @@ jobs:
           - { runner: ubuntu-24.04-arm, image: 'fedora:latest' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Cai that tu pkg.tsudev.com
+      - name: Cai that tu pkg.tsumind.com
         shell: bash
         run: |
           case "${{ matrix.image }}" in fedora*) kind=rpm ;; *) kind=apt ;; esac
@@ -116,12 +116,13 @@ jobs:
             dnf install -y -q python3 curl findutils >/dev/null
           fi
           arch=$(uname -m)
-          mapfile -t pkgs < <(curl -fsSL https://pkg.tsudev.com/catalog.json | python3 -c '
+          catalog=$(curl -fsSL https://pkg.tsumind.com/catalog.json)
+          mapfile -t pkgs < <(python3 -c '
           import json, sys
           a = {"x86_64": "x64", "aarch64": "arm64"}[sys.argv[1]]
-          print("\n".join(p["name"] for p in json.load(sys.stdin)["packages"] if a in p["arch"]))' "$arch")
+          print("\n".join(p["name"] for p in json.loads(sys.argv[2])["packages"] if a in p["arch"]))' "$arch" "$catalog")
           if [ ${#pkgs[@]} -eq 0 ]; then echo "::notice::Khong co goi $arch - bo qua"; exit 0; fi
-          bash tools/kiem-cai.sh $kind https://pkg.tsudev.com "${pkgs[@]}"
+          bash tools/kiem-cai.sh $kind https://pkg.tsumind.com "${pkgs[@]}"
 
   bao-loi:
     name: Mo Issue khi cai that hong
@@ -134,5 +135,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue create -R "${{ github.repository }}" --title "Xuat ban / cai that pkg.tsudev.com hong ($(date -u +%d/%m/%Y))" \
+          gh issue create -R "${{ github.repository }}" --title "Xuat ban / cai that pkg.tsumind.com hong ($(date -u +%d/%m/%Y))" \
             --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

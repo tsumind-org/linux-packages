@@ -1,4 +1,4 @@
-// Worker phuc vu https://pkg.tsudev.com tu bucket R2 `pkg-tsudev` (binding BUCKET).
+// Worker phuc vu https://pkg.tsumind.com tu bucket R2 `pkg-tsudev` (binding BUCKET).
 //
 // Vi sao can: ten mien tuy chinh cua R2 khong co "tai lieu chi muc" - `/`, `/apt/`, `/rpm/` tra trang 404 cua R2.
 // Worker nay: `/` -> index.html, thu muc -> danh sach sinh tu R2, 404 tieng Viet, header bao mat, CORS cho du lieu
@@ -29,7 +29,7 @@ function baoMat(h, html) {
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('X-Frame-Options', 'DENY');
-  // Moi noi dung kho deu cong khai (goi, khoa, chi muc, catalog.json): cho website *.tsudev.com doc tu trinh duyet.
+  // Moi noi dung kho deu cong khai (goi, khoa, chi muc, catalog.json): cho website *.tsumind.com doc tu trinh duyet.
   h.set('Access-Control-Allow-Origin', '*');
   h.set('Access-Control-Expose-Headers', 'ETag, Content-Length, Content-Range, Last-Modified');
   if (html) h.set('Content-Security-Policy', HTML_CSP);
@@ -73,11 +73,11 @@ function traHtml(status, body, extra = {}) {
 }
 
 function trang404(path) {
-  return traHtml(404, khungHtml('Không tìm thấy - pkg.tsudev.com', `
+  return traHtml(404, khungHtml('Không tìm thấy - pkg.tsumind.com', `
 <h1>404 - Không tìm thấy</h1>
-<p>Không có <code>${esc(path)}</code> trong kho gói tsudev.</p>
+<p>Không có <code>${esc(path)}</code> trong kho gói TsuMIND.</p>
 <p><a href="/">Trang kho gói</a> · <a href="/catalog.json">catalog.json</a> (danh sách gói đang có) ·
-<a href="https://tsudev.com/apps">tsudev.com/apps</a></p>`));
+<a href="https://tsumind.com/apps">tsumind.com/apps</a></p>`));
 }
 
 async function danhSach(bucket, prefix, path) {
@@ -98,9 +98,9 @@ async function danhSach(bucket, prefix, path) {
     ...files.sort((a, b) => a.key.localeCompare(b.key)).map((o) =>
       `<tr><td><a href="/${esc(o.key)}">${esc(ten(o.key))}</a></td><td class="r">${kichThuoc(o.size)}</td><td class="mut">${o.uploaded ? new Date(o.uploaded).toISOString().slice(0, 16).replace('T', ' ') : ''}</td></tr>`),
   ].join('\n');
-  return traHtml(200, khungHtml(`Index of ${path} - pkg.tsudev.com`, `
+  return traHtml(200, khungHtml(`Index of ${path} - pkg.tsumind.com`, `
 <h1>Index of <code>${esc(path)}</code></h1>
-<p class="mut">Kho gói APT/RPM của tsudev - hướng dẫn cài ở <a href="/">trang chính</a>.</p>
+<p class="mut">Kho gói APT/RPM của TsuMIND - hướng dẫn cài ở <a href="/">trang chính</a>.</p>
 <table><tr><th>Tên</th><th class="r">Kích thước</th><th>Cập nhật (UTC)</th></tr>
 ${dong}</table>`));
 }

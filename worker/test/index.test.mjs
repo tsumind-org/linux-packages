@@ -46,7 +46,7 @@ const env = {
     'rpm/tsudev.repo': { body: '[tsudev]', ct: 'text/plain; charset=utf-8' },
   }),
 };
-const goi = (path, init) => xuLy(new Request(`https://pkg.tsudev.com${path}`, init), env, { waitUntil() {} });
+const goi = (path, init) => xuLy(new Request(`https://pkg.tsumind.com${path}`, init), env, { waitUntil() {} });
 
 test('/ tra index.html voi header bao mat', async () => {
   const r = await goi('/');

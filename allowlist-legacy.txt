@@ -1,0 +1,18 @@
+# Ngoại lệ tên cũ (NAMING_CONVENTION mục 21.2). Mẫu GNU grep BRE khớp "<tệp>:<số dòng>:".
+# Lịch sử bàn giao giữ nguyên văn; PLAN/STATE/SECURITY phải gọi đúng tên tệp khoá và host cũ.
+^logs/
+^docs/PLAN.md:
+^docs/THREAT_MODEL.md:
+^SECURITY.md:
+# Thông báo bản quyền, nhãn hiệu, cổng bản quyền, workflow: chỉ chủ sở hữu đổi (AGENTS.md B.1b, docs/PLAN.md LP2).
+^NOTICE:
+^LICENSE:
+^AGENTS.md:
+^README.md:
+^scripts/bao-ve-ban-quyen
+^\.github/workflows/
+# Cổng kiểm của bộ quy ước (đồng bộ, không sửa tay).
+^scripts/check-standards.sh:
+# Tên Worker, bucket R2, tệp khoá và gói đã phát hành: siết ở docs/PLAN.md LP3.
+^worker/
+^tools/

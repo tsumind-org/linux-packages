@@ -4,7 +4,8 @@
 
 ## Chờ chủ dự án
 
-- (không có)
+- Phase KL: duyệt PR workflow `ky-tuyen-bo-lien-tuc-khoa.yml`, rồi chạy tay workflow với
+  `sha256=9be9236656ec2385c268de5989fc2b28e4a0912b636413b28bc4f41f99d89968` và duyệt Environment `packages` (hạn 18/12/2026).
 
 ## Hàng đợi (làm từ trên xuống)
 
@@ -13,7 +14,7 @@
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 04/12/2026 - Phase KL bước 1-2: soạn `docs/key-continuity/linux-packages.json` (khoá OpenPGP kho, vân tay
-  `388310F47FA8224D76C0A9C79745B6AF3EA33C74`), cổng `--nhap` thoát 3. Thử luồng ký bằng khoá giả chỉ nạp khoá con: cổng thoát 0.
+  `388310F47FA8224D76C0A9C79745B6AF3EA33C74`), cổng `--nhap` thoát 3. PR #42 gộp, SHA-256 chốt `9be92366…9968`. Thử luồng ký bằng khoá giả chỉ nạp khoá con: cổng thoát 0.
 
 - 04/12/2026 - Phase HH xong: PR #40 gộp qua `duyet-pr.py` (ADR-0020); chủ dự án nộp hồ sơ OpenSSF 17474, đạt `passing` 100%, gắn huy hiệu.
 

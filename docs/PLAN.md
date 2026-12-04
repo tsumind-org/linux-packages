@@ -25,7 +25,9 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase KL - Tuyên bố liên tục khoá ký (phiếu DP-0005, hạn 18/12/2026)
 
-- [ ] `docs/key-continuity/linux-packages.json` cho khoá GPG kho gói. Bước ký chờ chủ dự án duyệt.
+- [x] `docs/key-continuity/linux-packages.json` cho khoá GPG kho gói (`kiem-lien-tuc-khoa.py --nhap` thoát 3), PR riêng.
+- [ ] Workflow `ky-tuyen-bo-lien-tuc-khoa.yml` (Environment `packages`, khoá con sẵn có), PR riêng - chủ dự án duyệt.
+- [ ] Chủ dự án chạy workflow với SHA-256 đã chốt; thêm `.sig` vào repo, cổng thoát 0; gửi phiếu `WEB` tới repo website chính.
 
 ## Phase HH - Kế hoạch huy hiệu (phiếu HH1, HD4R, hạn 10/12/2026)
 

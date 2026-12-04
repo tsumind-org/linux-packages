@@ -20,3 +20,6 @@ Repo chưa phát hành tệp nhị phân trên GitHub Release (không có tệp 
 ## Kết quả `linux-packages` (04/12/2026)
 
 Chưa kiểm `pkg.tsumind.com` trên VirusTotal và Safe Browsing. Xem PLAN Phase WEB.
+
+- 04/12/2026 - `pkg.tsumind.com`: VirusTotal 0/92 hãng gắn cờ, Google Safe Browsing "No unsafe content found". Kho không phát hành tệp
+  chạy Windows. Ghi trên `/security` (PR #46). Không còn việc ⇒ đóng sau khi trang lên production.

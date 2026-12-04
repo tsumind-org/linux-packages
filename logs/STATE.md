@@ -6,12 +6,19 @@
 
 - [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
   `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
+- [OWNER] Phase WEB: PR #46 (trang `/security`) - mọi check xanh, không tệp nhạy cảm; lệnh duyệt `nguyentrangtinhsu` + gộp bị từ chối
+  quyền trong phiên nên chờ chủ dự án duyệt + gộp. Sau gộp: duyệt lượt `worker.yml` (Environment `packages`), kiểm
+  `curl -s https://pkg.tsumind.com/security | grep 'Báo lỗ hổng'` và header HSTS có `preload`.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] LP3 (chờ WEB-0005 ở website chính), rồi mục cuối LP2 - xem `docs/PLAN.md`.
+- [ ] Phase WEB mục cuối: sau khi PR #46 gộp - triển khai Worker, kiểm production theo nội dung, đóng phiếu SEC2/UI2/AV1.
+- [ ] LP3 (chờ WEB-0005 ở website chính, kiểm 05/12/2026 vẫn MỞ), rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - Phase WEB (mã): PR #46 trang `/security` + HSTS `preload` + sửa tràn ngang 360px trang chính. Đo 04/12: SSL Labs A+ 4/4,
+  Observatory A+ 110, Scorecard 7, VirusTotal 0/92, Safe Browsing sạch. `tsumind.com` chưa nộp HSTS preload (việc website chính).
 
 - 04/12/2026 - Phase KL xong: lượt ký 47356722974 (Environment `packages`, phiên điều phối duyệt) thành công; thêm
   `docs/key-continuity/linux-packages.json.linux-packages-archive.sig`, `kiem-lien-tuc-khoa.py` thoát 0; gửi phiếu WEB tới website chính.

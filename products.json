@@ -1,8 +1,8 @@
 {
   "products": [
     { "repo": "tsumind-org/lotus-share", "ref": "main", "tenRieng": "lotus-share" },
-    { "repo": "tsumind-org/tsufiles", "ref": "main" },
-    { "repo": "TsuGameLabs/tsumind-luyen-go-phim-releases", "ref": "main" },
-    { "repo": "tsumind-org/sound-db", "ref": "main" }
+    { "repo": "tsumind-org/tsufiles", "ref": "53ee6df801dad9128be62f8363c7aec6f346499b", "dongBang": "v2.4.1-vn.1" },
+    { "repo": "TsuGameLabs/tsumind-luyen-go-phim-releases", "ref": "cc4f040f1ec4300d523551334ea6d18dce696b5c", "dongBang": "v26.11.1201" },
+    { "repo": "tsumind-org/sound-db", "ref": "bae6ba9b3fe73a04a72eaca3bddd38666fd875e9", "dongBang": "v26.11.1705" }
   ]
 }

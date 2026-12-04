@@ -148,8 +148,9 @@ def fill(s: str, version: str, tag: str) -> str:
     return s.replace("{version}", version).replace("{tagVersion}", tag.removeprefix("v"))
 
 
-def plan_product(m: dict, keep: int) -> list[dict]:
-    """Toi da `keep` ban phat hanh moi nhat co tep Linux -> danh sach goi can co."""
+def plan_product(m: dict, keep: int, dong_bang: str | None = None) -> list[dict]:
+    """Toi da `keep` ban phat hanh moi nhat co tep Linux -> danh sach goi can co.
+    `dong_bang` (products.json `dongBang`): the cuoi cung duoc phat hanh - Linux tam dung, ADR-0009 bo quy uoc."""
     rel = m["release"]
     tag_re = py_regex(rel["tagRegex"])
     linux_assets = {k: v for k, v in m["assets"].items() if k.startswith("linux-") and v.get("kind") == "tar"}
@@ -158,6 +159,11 @@ def plan_product(m: dict, keep: int) -> list[dict]:
     releases = json.loads(http_get(f"https://api.github.com/repos/{rel['repo']}/releases?per_page=30", api=True))
     releases = [r for r in releases if not r["draft"] and not r["prerelease"]]
     releases.sort(key=lambda r: r["published_at"], reverse=True)
+    if dong_bang:
+        tags = [r["tag_name"] for r in releases]
+        if dong_bang not in tags:
+            raise SystemExit(f"{m['name']}: khong thay Release {dong_bang} (products.json dongBang)")
+        releases = releases[tags.index(dong_bang):]
     out: list[dict] = []
     for r in releases:
         mt = tag_re.fullmatch(r["tag_name"])
@@ -566,7 +572,7 @@ def collect(args) -> tuple[list[dict], list[dict]]:
             log(f"bo qua {m['name']}: khong khai bao kenh apt/rpm")
             continue
         products.append(m)
-        plan += plan_product(m, args.keep)
+        plan += plan_product(m, args.keep, e.get("dongBang"))
     return products, plan
 
 

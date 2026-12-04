@@ -4,14 +4,17 @@
 
 ## Chờ chủ dự án
 
-- Phase KL: duyệt PR workflow `ky-tuyen-bo-lien-tuc-khoa.yml`, rồi chạy tay workflow với
-  `sha256=9be9236656ec2385c268de5989fc2b28e4a0912b636413b28bc4f41f99d89968` và duyệt Environment `packages` (hạn 18/12/2026).
+- [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
+  `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] Phase KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
+- [ ] LP3 (chờ WEB-0005 ở website chính), rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - Phase KL xong: lượt ký 47356722974 (Environment `packages`, phiên điều phối duyệt) thành công; thêm
+  `docs/key-continuity/linux-packages.json.linux-packages-archive.sig`, `kiem-lien-tuc-khoa.py` thoát 0; gửi phiếu WEB tới website chính.
 
 - 04/12/2026 - Phase KL bước 1-2: soạn `docs/key-continuity/linux-packages.json` (khoá OpenPGP kho, vân tay
   `388310F47FA8224D76C0A9C79745B6AF3EA33C74`), cổng `--nhap` thoát 3. PR #42 gộp, SHA-256 chốt `9be92366…9968`. Thử luồng ký bằng khoá giả chỉ nạp khoá con: cổng thoát 0.
@@ -33,6 +36,9 @@
   mới, trái ADR-0009, nên `tools/kiem-cai.sh` chỉ cảnh báo.
 
 ## Quyết định quan trọng
+
+- 04/12/2026 - XD-0003 (phiên điều phối báo, chủ dự án chốt lần cuối): agent tự duyệt MỌI Environment kể cả khoá ký qua
+  `duyet-moi-truong.py` (Phase AD22 bộ quy ước, kèm rà độc lập opus); trước khi công cụ phát hành, gửi run id cho phiên điều phối.
 
 - 04/12/2026 - Sản phẩm Linux tạm dừng ghim `ref` + `dongBang` ở `products.json`, vì repo sản phẩm bỏ kênh apt/rpm là gói bị xoá khỏi kho.
 - 04/12/2026 - Email người duy trì gói là `contact@tsumind.com`: `pkg@tsumind.com` chưa nhận thư.

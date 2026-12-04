@@ -13,9 +13,10 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase LP2 - Workflow và README (chủ sở hữu duyệt)
 
-- [ ] PR `ci/ten-tsumind-can-duyet`: gộp SAU lần xuất bản đầu tiên có tên tệp mới, nếu không lệnh cài trong README sẽ hỏng.
-- [ ] Đóng PR Dependabot #34 (đã gộp phần nâng action vào PR trên).
-- [ ] Chạy `tools/test_dung_kho.py` và `check-standards.sh` trong `ci.yml`.
+- [x] PR #39 (workflow, README) gộp sau lần xuất bản có tên tệp mới.
+- [x] Đóng PR Dependabot #34 (đã gộp phần nâng action vào PR trên).
+- [x] Chạy `tools/test_dung_kho.py` trong `ci.yml`.
+- [ ] Chạy `check-standards.sh` và cổng tên trong `ci.yml` (sau LP3).
 
 ## Phase LP3 - Dọn tên cũ (sau khi website đổi xong, phiếu WEB-0005)
 

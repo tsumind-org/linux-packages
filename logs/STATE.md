@@ -4,18 +4,16 @@
 
 ## Chờ chủ dự án
 
-- [OWNER] **Hủy, ĐỪNG duyệt** lượt `xuat-ban` `45203674595` (23/11). Nó chặn cả hàng đợi và chạy mã cũ, sẽ xoá gói TsuFiles Linux khỏi kho.
-- [OWNER] Duyệt Environment `packages` cho lượt `xuat-ban` `47337042729` (ký kho với địa chỉ và tên tệp mới). Không thêm, không bớt gói nào.
-- [OWNER] Từ chối lượt `worker` `47333300242` (mã cũ, sẽ gỡ `security.txt`). Lượt `47337042681` giống bản đang chạy, duyệt để thử token CI.
-- [OWNER] Duyệt PR #39 (workflow) bằng `nguyentrangtinhsu`, sau bước trên. Check `Bảo vệ bản quyền` đòi.
-- [OWNER] Secret `CLOUDFLARE_API_TOKEN` của Environment `packages` cần quyền Workers Scripts:Edit, Workers Routes:Edit và DNS:Edit ở zone `tsumind.com`.
-  Chưa xác nhận được. Thiếu thì `worker.yml` sẽ lỗi khi triển khai.
+- (không có)
 
 ## Hàng đợi (làm từ trên xuống)
 
 - [ ] Phase HH (hạn 10/12), KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - Lượt `xuat-ban` 47337042729 (chủ dự án duyệt) ký và đẩy kho; `tsumind-archive-keyring.gpg`, `rpm/tsumind.repo` trả 200, khoá giống
+  từng byte bản cũ. Lượt `worker` 47337042681: token CI đủ quyền với cả hai zone. PR #39 gộp (workflow, README), PR #34 đóng.
 
 - 04/12/2026 - Phase LP1: PR #36 gộp, triển khai Worker tay bằng `wrangler` (chủ dự án ủy quyền), `pkg.tsumind.com` trả 200. PR #37 gộp, triển khai Worker lần hai.
 

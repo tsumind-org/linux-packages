@@ -13,7 +13,7 @@
 ## Hàng đợi (làm từ trên xuống)
 
 - [ ] Phase WEB mục cuối: sau khi PR #46 gộp - triển khai Worker, kiểm production theo nội dung, đóng phiếu SEC2/UI2/AV1.
-- [ ] LP3 (chờ WEB-0005 ở website chính, kiểm 05/12/2026 vẫn MỞ), rồi mục cuối LP2 - xem `docs/PLAN.md`.
+- [ ] LP3: WEB-0005 đã ĐÓNG (tin tsudev-5d 05/12/2026), nhưng chỉ bắt đầu khi tsumind #495 (install.sh, /apps) và #496 (key-continuity) gộp + triển khai - kiểm `curl -s https://tsumind.com/install.sh | grep pkg.tsumind.com` và `/.well-known/tsumind/key-continuity/linux-packages.json` trả 200 (05/12 còn OPEN, 404). Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 

@@ -8,7 +8,7 @@
 //   - Scoop (tsumind-org/scoop-bucket): mỗi manifest có `url` + `hash` - url trỏ đúng một tệp của một Release có thật,
 //     hash bằng digest SHA-256 GitHub ghi cho tệp đó, và Release đó là bản MỚI NHẤT của repo app.
 //   - Homebrew (tsumind-org/homebrew-tap): như trên cho từng cặp url/sha256 của cask (nội suy #{version}).
-//   - APT/RPM (pkg.tsudev.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
+//   - APT/RPM (pkg.tsumind.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
 //     trong `files` trả 200. (Gói deb/rpm được DỰNG LẠI bằng nfpm từ tệp Release đã kiểm sha256 lúc dựng - xem
 //     tools/dung_kho.py build_one - nên sha256 của .deb không so được với tệp Release; ở đây chỉ canh độ trễ.)
 //   - Khuôn thẻ (VERSIONING.md v3 mục 2.2, phiếu 20261117-V1 bước 9) - chỉ LƯU Ý, không làm đỏ:
@@ -23,7 +23,7 @@ const API = 'https://api.github.com';
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const headers = {
   accept: 'application/vnd.github+json',
-  'user-agent': 'tsudev-doi-chieu-kenh',
+  'user-agent': 'tsumind-doi-chieu-kenh',
   ...(token && { authorization: `Bearer ${token}` }),
 };
 
@@ -188,7 +188,7 @@ async function homebrew() {
 }
 
 async function aptRpm() {
-  const cat = await get('https://pkg.tsudev.com/catalog.json');
+  const cat = await get('https://pkg.tsumind.com/catalog.json');
   for (const p of cat.packages) {
     const sai = [];
     const repo = await canon(p.releaseRepo);

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# install.sh cua tsudev.com ghim SHA-256 khoa kho (PIN_GPG_SHA256, PIN_ASC_SHA256 - repo tsudev). Khoa o keys/
-# khac ban ghim -> nguoi dung chay `curl ... install.sh | sh` bi tu choi. Chan som: PR doi khoa phai di SAU PR tsudev
+# install.sh cua tsumind.com ghim SHA-256 khoa kho (PIN_GPG_SHA256, PIN_ASC_SHA256 - repo tsumind). Khoa o keys/
+# khac ban ghim -> nguoi dung chay `curl ... install.sh | sh` bi tu choi. Chan som: PR doi khoa phai di SAU PR tsumind
 # cap nhat ghim (README muc "Khoa va bi mat").
 set -euo pipefail
 cd "$(dirname "$0")/.."
-URL=${INSTALL_SH_URL:-https://tsudev.com/install.sh}
+URL=${INSTALL_SH_URL:-https://tsumind.com/install.sh}
 script=$(curl -fsSL --retry 3 "$URL") || { echo "LOI: khong tai duoc $URL"; exit 1; }
 loi=0
 for kieu in gpg asc; do
@@ -14,7 +14,7 @@ for kieu in gpg asc; do
   if [ -z "$ghim" ]; then echo "LOI: $URL khong co $bien"; loi=1
   elif [ "$ghim" != "$that" ]; then
     echo "LOI: keys/tsudev-archive-keyring.$kieu ($that) khac $bien trong $URL ($ghim)"
-    echo "     Cap nhat ghim o repo tsudev va deploy truoc, roi moi doi khoa o day."; loi=1
+    echo "     Cap nhat ghim o repo tsumind va deploy truoc, roi moi doi khoa o day."; loi=1
   else echo "ghim khop: $kieu $that"; fi
 done
 exit $loi

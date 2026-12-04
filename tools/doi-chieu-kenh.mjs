@@ -8,7 +8,7 @@
 //   - Scoop (tsumind-org/scoop-bucket): mỗi manifest có `url` + `hash` - url trỏ đúng một tệp của một Release có thật,
 //     hash bằng digest SHA-256 GitHub ghi cho tệp đó, và Release đó là bản MỚI NHẤT của repo app.
 //   - Homebrew (tsumind-org/homebrew-tap): như trên cho từng cặp url/sha256 của cask (nội suy #{version}).
-//   - APT/RPM (pkg.tsudev.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
+//   - APT/RPM (pkg.tsumind.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
 //     trong `files` trả 200. (Gói deb/rpm được DỰNG LẠI bằng nfpm từ tệp Release đã kiểm sha256 lúc dựng - xem
 //     tools/dung_kho.py build_one - nên sha256 của .deb không so được với tệp Release; ở đây chỉ canh độ trễ.)
 //   - Khuôn thẻ (VERSIONING.md v3 mục 2.2, phiếu 20261117-V1 bước 9) - chỉ LƯU Ý, không làm đỏ:
@@ -19,11 +19,13 @@
 //
 // Không phụ thuộc gói npm nào (fetch của Node 20+).
 
+import { readFileSync } from 'node:fs';
+
 const API = 'https://api.github.com';
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const headers = {
   accept: 'application/vnd.github+json',
-  'user-agent': 'tsudev-doi-chieu-kenh',
+  'user-agent': 'tsumind-doi-chieu-kenh',
   ...(token && { authorization: `Bearer ${token}` }),
 };
 
@@ -148,7 +150,7 @@ async function homebrew() {
     const rb = await get(f.download_url, { json: false });
     const version = (rb.match(/^\s*version\s+"([^"]+)"/m) || [])[1];
     // `url "...#{version.split("-").first}..."` có nháy kép LỒNG trong nội suy: lấy tới nháy cuối dòng.
-    const urls = [...rb.matchAll(/^\s*url\s+"(.*)"\s*$/gm)].map((x) => x[1]).filter((u) => u.startsWith('https://'));
+    const urls = [...rb.matchAll(/^\s*url\s+"(.*)"\s*(?:#[^"]*)?$/gm)].map((x) => x[1]).filter((u) => u.startsWith('https://'));
     // Hai dạng: `sha256 "x"` hoặc `arch arm: "arm64", intel: "x64"` + `sha256 arm: "a", intel: "b"`.
     const archM = rb.match(/^\s*arch\s+arm:\s*"([^"]+)",\s*intel:\s*"([^"]+)"/m);
     const shaArch = rb.match(/sha256\s+arm:\s*"([0-9a-f]{64})",\s*intel:\s*"([0-9a-f]{64})"/);
@@ -188,12 +190,16 @@ async function homebrew() {
 }
 
 async function aptRpm() {
-  const cat = await get('https://pkg.tsudev.com/catalog.json');
+  const cat = await get('https://pkg.tsumind.com/catalog.json');
+  // `dongBang`: Linux tạm dừng (ADR-0009), kho phải đứng đúng ở thẻ đó thay vì Release mới nhất.
+  const { products } = JSON.parse(readFileSync(new URL('../products.json', import.meta.url), 'utf8'));
+  const dongBang = new Map(products.filter((x) => x.dongBang).map((x) => [x.repo.toLowerCase(), x.dongBang]));
   for (const p of cat.packages) {
     const sai = [];
     const repo = await canon(p.releaseRepo);
-    const moi = await latest(repo);
-    if (moi.tag_name !== p.tag) sai.push(`chậm: kho ${p.tag}, Release mới nhất ${moi.tag_name}`);
+    const dung = dongBang.get(repo.toLowerCase());
+    const can = dung ?? (await latest(repo)).tag_name;
+    if (can !== p.tag) sai.push(dung ? `kho ${p.tag} khác bản đóng băng ${dung}` : `chậm: kho ${p.tag}, Release mới nhất ${can}`);
     for (const u of [...(p.deb?.files ?? []), ...(p.rpm?.files ?? [])]) {
       const s = await head(u);
       if (s !== 200) sai.push(`${s} ${u}`);

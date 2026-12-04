@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dung kho APT/RPM cua tsudev tu GitHub Releases (PACKAGING.md muc 5).
+"""Dung kho APT/RPM cua TsuMIND tu GitHub Releases (PACKAGING.md muc 5).
 
 Nguon khai bao: `packaging/package.json` trong tung repo san pham (liet ke o `products.json`).
 Goi .deb/.rpm dung bang nfpm tu CHINH tep phat hanh Linux (khong build lai), kiem SHA-256 voi
@@ -28,14 +28,18 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime
+from html import escape
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
-BASE_URL = "https://pkg.tsudev.com"
-MAINTAINER = "tsudev <pkg@tsudev.com>"
+BASE_URL = "https://pkg.tsumind.com"
+MAINTAINER = "TsuMIND <contact@tsumind.com>"
 # Kien truc trong package.json -> (deb, rpm)
 ARCH = {"x64": ("amd64", "x86_64"), "arm64": ("arm64", "aarch64")}
-UA = "tsudev-linux-packages/1"
+UA = "tsumind-linux-packages/1"
+# Ten tep cong bo truoc khi doi ten: cung noi dung, giu toi khi install.sh va workflow doi xong (docs/PLAN.md LP3).
+TEN_KHOA = "tsumind-archive-keyring"
+TEN_KHOA_CU = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep khoa da cong bo
 
 
 def log(*a: object) -> None:
@@ -97,7 +101,7 @@ def load_manifest(entry: dict, manifest_dir: Path | None) -> dict:
     return json.loads(http_get(url))
 
 
-TEN_GOI = r"tsudev-[a-z0-9-]+"
+TEN_GOI = r"tsu[a-z0-9]+(?:-[a-z0-9]+)*"  # slug san pham (tsufiles); ten cu tsudev-* van hop le
 
 
 def validate(m: dict, entry: dict) -> None:
@@ -106,7 +110,7 @@ def validate(m: dict, entry: dict) -> None:
             raise SystemExit(f"package.json cua {m.get('name')} thieu truong {k}")
     if m["schema"] != 1:
         raise SystemExit(f"{m['name']}: schema {m['schema']} chua ho tro")
-    # Ten rieng (khong tien to tsudev-) chi khi products.json ghi dich danh `tenRieng` cho dung repo do:
+    # Ten rieng (khong bat dau bang tsu) chi khi products.json ghi dich danh `tenRieng` cho dung repo do:
     # thay doi phai qua PR cua repo nay (san pham co thuong hieu rieng, vd Lotus Share).
     if not re.fullmatch(TEN_GOI, m["name"]) and not (
             entry.get("tenRieng") == m["name"] and re.fullmatch(r"[a-z][a-z0-9-]+", m["name"])):
@@ -145,8 +149,20 @@ def fill(s: str, version: str, tag: str) -> str:
     return s.replace("{version}", version).replace("{tagVersion}", tag.removeprefix("v"))
 
 
-def plan_product(m: dict, keep: int) -> list[dict]:
-    """Toi da `keep` ban phat hanh moi nhat co tep Linux -> danh sach goi can co."""
+# Phan lay tu ten the Release di vao duong dan, ten tep va sieu du lieu goi -> loc chat (PACKAGING.md muc 4).
+PHIEN_BAN = re.compile(r"[0-9][0-9A-Za-z.-]{0,63}")
+BAN_DONG_GOI = re.compile(r"[0-9A-Za-z][0-9A-Za-z.]{0,15}")
+TEN_TEP = re.compile(r"[0-9A-Za-z][0-9A-Za-z._+-]{0,199}")
+
+
+def kiem_phien_ban(version: str, revision: str, tag: str) -> None:
+    if not PHIEN_BAN.fullmatch(version) or not BAN_DONG_GOI.fullmatch(revision):
+        raise SystemExit(f"phien ban khong hop le tu the Release {tag!r}")
+
+
+def plan_product(m: dict, keep: int, dong_bang: str | None = None) -> list[dict]:
+    """Toi da `keep` ban phat hanh moi nhat co tep Linux -> danh sach goi can co.
+    `dong_bang` (products.json `dongBang`): the cuoi cung duoc phat hanh - Linux tam dung, ADR-0009 bo quy uoc."""
     rel = m["release"]
     tag_re = py_regex(rel["tagRegex"])
     linux_assets = {k: v for k, v in m["assets"].items() if k.startswith("linux-") and v.get("kind") == "tar"}
@@ -155,6 +171,11 @@ def plan_product(m: dict, keep: int) -> list[dict]:
     releases = json.loads(http_get(f"https://api.github.com/repos/{rel['repo']}/releases?per_page=30", api=True))
     releases = [r for r in releases if not r["draft"] and not r["prerelease"]]
     releases.sort(key=lambda r: r["published_at"], reverse=True)
+    if dong_bang:
+        tags = [r["tag_name"] for r in releases]
+        if dong_bang not in tags:
+            raise SystemExit(f"{m['name']}: khong thay Release {dong_bang} (products.json dongBang)")
+        releases = releases[tags.index(dong_bang):]
     out: list[dict] = []
     for r in releases:
         mt = tag_re.fullmatch(r["tag_name"])
@@ -162,6 +183,7 @@ def plan_product(m: dict, keep: int) -> list[dict]:
             continue
         version = mt.group("version")
         revision = (mt.groupdict().get("revision") or "1")
+        kiem_phien_ban(version, revision, r["tag_name"])
         names = {a["name"]: a["browser_download_url"] for a in r["assets"]}
         pkgs = []
         for key, a in linux_assets.items():
@@ -171,6 +193,8 @@ def plan_product(m: dict, keep: int) -> list[dict]:
             fname = fill(a["file"], version, r["tag_name"])
             if fname not in names:
                 continue
+            if not TEN_TEP.fullmatch(fname):
+                raise SystemExit(f"ten tep Release khong hop le: {fname!r}")
             # Tong kiem rieng cua tep (assets.<k>.sums) uu tien hon tong kiem chung cua Release (release.sums).
             sums_name = fill(a.get("sums") or rel.get("sums", ""), version, r["tag_name"])
             deb_arch, rpm_arch = ARCH[arch]
@@ -266,7 +290,7 @@ def build_transitional(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> No
     cfg = {
         "name": p["name"], "arch": p["deb_arch"], "platform": "linux",
         "version": p["version"], "release": p["revision"], "version_schema": "none",
-        "maintainer": MAINTAINER, "vendor": "tsudev", "homepage": m["homepage"], "license": m["license"],
+        "maintainer": MAINTAINER, "vendor": "TsuMIND", "homepage": m["homepage"], "license": m["license"],
         "description": f"transitional package - renamed to {new}\n"
                        f"This package moves existing installations to {new}. It can be removed safely.",
         "mtime": datetime.fromisoformat(p["published"].replace("Z", "+00:00")).isoformat(),
@@ -332,7 +356,7 @@ def build_one(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> None:
     cfg = {
         "name": m["name"], "arch": p["deb_arch"], "platform": "linux",
         "version": p["version"], "release": p["revision"], "version_schema": "none",
-        "maintainer": MAINTAINER, "vendor": "tsudev", "homepage": m["homepage"], "license": m["license"],
+        "maintainer": MAINTAINER, "vendor": "TsuMIND", "homepage": m["homepage"], "license": m["license"],
         # Dong dau = tom tat ngan (Debian Policy 3.4.1), phan sau = mo ta day du.
         "description": m["linux"]["desktop"]["genericName"]["en"] + "\n" + m["description"]["en"], "mtime": mtime,
         "contents": contents,
@@ -380,9 +404,9 @@ def apt_metadata(out: Path, key: str, archs: list[str]) -> None:
         (d / "Packages").write_bytes(pk)
         (d / "Packages.gz").write_bytes(gzip.compress(pk, mtime=0))
     opts = {
-        "Origin": "tsudev", "Label": "tsudev", "Suite": "stable", "Codename": "stable",
+        "Origin": "TsuMIND", "Label": "TsuMIND", "Suite": "stable", "Codename": "stable",
         "Architectures": " ".join(archs), "Components": "main",
-        "Description": "tsudev - https://tsudev.com/apps",
+        "Description": "TsuMIND - https://tsumind.com/apps",
     }
     cmd = ["apt-ftparchive"]
     for k, v in opts.items():
@@ -407,24 +431,27 @@ def rpm_metadata(out: Path, key: str) -> None:
     run(["createrepo_c", "--update", "--general-compress-type=gz", "--no-database", str(rp)])
     md = rp / "repodata/repomd.xml"
     gpg(key, "--armor", "--detach-sign", "-o", str(md) + ".asc", str(md))
-    (rp / "tsudev.repo").write_text(
-        "[tsudev]\nname=tsudev\nbaseurl=https://pkg.tsudev.com/rpm\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\n"
-        "gpgkey=https://pkg.tsudev.com/tsudev-archive-keyring.asc\nmetadata_expire=6h\n", encoding="utf-8")
+    repo = (f"[tsumind]\nname=TsuMIND\nbaseurl={BASE_URL}/rpm\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\n"
+            f"gpgkey={BASE_URL}/{TEN_KHOA}.asc\nmetadata_expire=6h\n")
+    for ten in ("tsumind.repo", "tsudev.repo"):  # TMNC-EXCEPTION: tsudev.repo la ten tep da cong bo
+        (rp / ten).write_text(repo, encoding="utf-8")
 
 
 def publish_keys(out: Path, key: str) -> None:
     """Khoa cong khai: dung ban da commit o keys/ neu dung la khoa dang ky (giu nguyen tung byte),
     neu khong (CI dung khoa tam) thi xuat tu GNUPGHOME."""
     kd = GOC / "keys"
-    pub = kd / "tsudev-archive-keyring.gpg"
+    pub = kd / f"{TEN_KHOA_CU}.gpg"
+    shown = ""
     if pub.exists():
         shown = subprocess.run(["gpg", "--show-keys", "--with-colons", str(pub)], capture_output=True, text=True).stdout
+    for duoi, kieu in (("gpg", []), ("asc", ["--armor"])):
+        moi = out / f"{TEN_KHOA}.{duoi}"
         if f"fpr:::::::::{key.upper()}:" in shown:
-            for n in ("tsudev-archive-keyring.gpg", "tsudev-archive-keyring.asc"):
-                shutil.copyfile(kd / n, out / n)
-            return
-    run(["gpg", "--batch", "--yes", "--export", "-o", str(out / "tsudev-archive-keyring.gpg"), key])
-    run(["gpg", "--batch", "--yes", "--armor", "--export", "-o", str(out / "tsudev-archive-keyring.asc"), key])
+            shutil.copyfile(kd / f"{TEN_KHOA_CU}.{duoi}", moi)
+        else:
+            run(["gpg", "--batch", "--yes", *kieu, "--export", "-o", str(moi), key])
+        shutil.copyfile(moi, out / f"{TEN_KHOA_CU}.{duoi}")
 
 
 def write_index(out: Path, products: list[dict], fpr: str) -> None:
@@ -432,17 +459,17 @@ def write_index(out: Path, products: list[dict], fpr: str) -> None:
         old = m["linux"].get("formerNames", [])
         return f" (tên cũ {', '.join(f'<code>{o}</code>' for o in old)} tự chuyển khi cập nhật)" if old else ""
     rows = "".join(
-        f"<li><code>{m['name']}</code> - {m['description']['vi']} (<a href=\"{m['homepage']}\">{m['homepage']}</a>){cu(m)}</li>"
+        f"<li><code>{m['name']}</code> - {escape(m['description']['vi'])} (<a href=\"{escape(m['homepage'])}\">{escape(m['homepage'])}</a>){cu(m)}</li>"
         for m in products)
     html = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kho goi tsudev</title><style>body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
+<title>Kho gói TsuMIND</title><style>body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
 code,pre{{font-family:ui-monospace,monospace}}pre{{background:#17171d;padding:1rem;overflow-x:auto;border-radius:8px}}a{{color:#b69cff}}</style>
-<h1>Kho gói APT / RPM của tsudev</h1>
-<p>Vân tay khóa ký: <code>{fpr}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsudev.com/apps">tsudev.com/apps</a>.</p>
-<h2>Debian, Ubuntu, Mint</h2><pre>curl -fsSL https://pkg.tsudev.com/tsudev-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsudev.gpg &gt;/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] https://pkg.tsudev.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsudev.list
+<h1>Kho gói APT / RPM của TsuMIND</h1>
+<p>Vân tay khóa ký: <code>{fpr}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsumind.com/apps">tsumind.com/apps</a>.</p>
+<h2>Debian, Ubuntu, Mint</h2><pre>curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg &gt;/dev/null
+echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list
 sudo apt update &amp;&amp; sudo apt install &lt;tên-gói&gt;</pre>
-<h2>Fedora, RHEL</h2><pre>sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo https://pkg.tsudev.com/rpm/tsudev.repo
+<h2>Fedora, RHEL</h2><pre>sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo
 sudo dnf install &lt;tên-gói&gt;</pre>
 <h2>Gói hiện có</h2><ul>{rows}</ul>
 <p>Danh mục máy đọc (website, script cài đặt): <a href="/catalog.json"><code>catalog.json</code></a> - chỉ gồm gói đang có trong kho.</p></html>
@@ -455,17 +482,17 @@ sudo dnf install &lt;tên-gói&gt;</pre>
 CATALOG_SCHEMA = 1
 LENH_THEM_KHO = {
     "apt": [
-        f"curl -fsSL {BASE_URL}/tsudev-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null",
-        f'echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] {BASE_URL}/apt stable main"'
-        " | sudo tee /etc/apt/sources.list.d/tsudev.list",
+        f"curl -fsSL {BASE_URL}/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null",
+        f'echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] {BASE_URL}/apt stable main"'
+        " | sudo tee /etc/apt/sources.list.d/tsumind.list",
         "sudo apt update",
     ],
-    "dnf": [f"sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo {BASE_URL}/rpm/tsudev.repo"],
+    "dnf": [f"sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo {BASE_URL}/rpm/tsumind.repo"],
 }
 
 
 def build_catalog(products: list[dict], plan: list[dict], fpr: str) -> dict:
-    """Danh muc goi DANG CO trong kho - nguon duy nhat cho website *.tsudev.com, install.sh cua tsudev.com
+    """Danh muc goi DANG CO trong kho - nguon duy nhat cho website *.tsumind.com, install.sh cua tsumind.com
     (PACKAGING.md muc 6, 8): chi goi da dung + ky moi vao day, nen khong hien lenh cho goi chua co.
     Tat dinh (khong dau thoi gian chay) de day-len-r2.sh bo qua khi khong doi."""
     pkgs = []
@@ -512,8 +539,8 @@ def build_catalog(products: list[dict], plan: list[dict], fpr: str) -> dict:
         "updated": max((p["published"] for p in pkgs), default=None),
         "key": {
             "fingerprint": fpr.upper(),
-            "gpg": f"{BASE_URL}/tsudev-archive-keyring.gpg",
-            "asc": f"{BASE_URL}/tsudev-archive-keyring.asc",
+            "gpg": f"{BASE_URL}/tsumind-archive-keyring.gpg",
+            "asc": f"{BASE_URL}/tsumind-archive-keyring.asc",
         },
         "setup": LENH_THEM_KHO,
         "packages": sorted(pkgs, key=lambda p: p["name"]),
@@ -560,7 +587,7 @@ def collect(args) -> tuple[list[dict], list[dict]]:
             log(f"bo qua {m['name']}: khong khai bao kenh apt/rpm")
             continue
         products.append(m)
-        plan += plan_product(m, args.keep)
+        plan += plan_product(m, args.keep, e.get("dongBang"))
     return products, plan
 
 

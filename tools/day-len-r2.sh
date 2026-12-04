@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Day thu muc kho len R2 (bucket gan ten mien pkg.tsudev.com) qua API S3 cua R2, theo thu tu an toan:
+# Day thu muc kho len R2 (bucket gan ten mien pkg.tsumind.com) qua API S3 cua R2, theo thu tu an toan:
 #   1. goi .deb/.rpm (ten moi, bat bien)  2. sieu du lieu phu  3. tep chi muc da ky (Release/InRelease/repomd)
 #   4. manifest.json  5. xoa object khong con trong kho (goi ngoai 3 ban gan nhat, repodata cu).
 # Tep trung SHA-256 voi manifest dang phat hanh thi bo qua. Loi bat ky -> dung ngay (khong day chi muc tro toi tep thieu).
@@ -7,7 +7,7 @@
 set -euo pipefail
 site=${1:?thu muc kho}
 BUCKET=${BUCKET:-pkg-tsudev}
-BASE=${BASE:-https://pkg.tsudev.com}
+BASE=${BASE:-https://pkg.tsumind.com}
 : "${CLOUDFLARE_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?thieu secret R2_ACCESS_KEY_ID}" "${R2_SECRET_ACCESS_KEY:?thieu secret R2_SECRET_ACCESS_KEY}"
 export AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY AWS_DEFAULT_REGION=auto
 export AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HH1-linux-packages (`HD` + yêu cầu chủ dự án; Phase HH1 ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-org/linux-packages` (`~/projects/linux-packages`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ (chờ nộp hồ sơ)
 - **Ưu tiên / hạn**: trung bình - lập kế hoạch trong 7 ngày (10/12/2026); hồ sơ theo hạn trong kế hoạch
 - **Chuẩn**: bộ quy ước `13.2.0` - ADR-0012, `docs/CERTIFICATION.md` (PR tsumind-standards #204; trước khi gộp đọc trên nhánh `hh1-chuong-trinh-huy-hieu`)
 
@@ -45,4 +45,9 @@ hiệu/bản quyền (OpenSSF Best Practices, Microsoft, Google, nền tảng kh
 
 ## Kết quả `linux-packages` (04/12/2026)
 
-Chưa làm: PLAN Phase HH.
+- 1: `## Kế hoạch huy hiệu` ở cuối `docs/PLAN.md` (C1, C2, C3, C9, C10, C11; C4-C8 không áp dụng cho kho gói Linux).
+- 2: repo Public. Hồ sơ `docs/certification/openssf-best-practices.{json,md}`, tạo hồ sơ **17474**, `bp-wsl.cjs fill` chạy thử đạt 100% mức
+  passing (57 Met, 5 N/A, 5 Unmet). Làm cho đạt trước: thêm `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh README; ruff + shellcheck
+  0 cảnh báo. Chưa nộp: chờ PR gộp vào `main` và chủ dự án ủy quyền (ADR-0012 mục 2.5).
+- 3: không có hồ sơ cửa hàng/nền tảng.
+- 4: repo đang ở bộ quy ước 13.29.0 (cao hơn 13.2.0).

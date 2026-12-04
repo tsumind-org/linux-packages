@@ -1,4 +1,5 @@
 """Chay: python3 tools/test_dung_kho.py"""
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -27,6 +28,30 @@ class TestLocDuLieuRelease(unittest.TestCase):
             html = (Path(d) / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("<script>", html)
         self.assertNotIn('"><b>', html)
+
+
+class TestKieuNoiDungR2(unittest.TestCase):
+    """tools/day-len-r2.sh: kieu noi dung ghi kem moi object khi day len R2."""
+
+    def loai(self, tep: str) -> str:
+        sh = Path(__file__).resolve().parent / "day-len-r2.sh"
+        return subprocess.run(["bash", str(sh), "--loai", tep], capture_output=True, text=True, check=True).stdout.strip()
+
+    def test_kieu(self):
+        mong = {
+            "apt/dists/stable/Release.gpg": "application/pgp-signature",  # truoc day bi mau *.gpg nuot thanh pgp-keys
+            "rpm/repodata/repomd.xml.asc": "application/pgp-signature",
+            "tsumind-archive-keyring.gpg": "application/pgp-keys",
+            "tsumind-archive-keyring.asc": "application/pgp-keys",
+            "apt/pool/main/l/lotus-share/lotus-share_1.0_amd64.deb": "application/vnd.debian.binary-package",
+            "rpm/x86_64/lotus-share-1.0.x86_64.rpm": "application/x-rpm",
+            "apt/dists/stable/InRelease": "text/plain; charset=utf-8",
+            "catalog.json": "application/json",
+            "index.html": "text/html; charset=utf-8",
+        }
+        for tep, kieu in mong.items():
+            with self.subTest(tep):
+                self.assertEqual(self.loai(tep), kieu)
 
 
 if __name__ == "__main__":

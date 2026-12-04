@@ -20,8 +20,8 @@ dùng và không có đăng nhập.
 | Cảnh báo | Xử lý |
 | --- | --- |
 | `Maintained` | Repo tạo 11/2026, tự hết sau 90 ngày |
-| `Fuzzing` | Chưa có bộ phân tích dữ liệu nhị phân trong repo này. Xem lại khi thêm |
+| `Fuzzing` | Chưa có bộ phân tích dữ liệu nhị phân trong repo này (cũng là lý do chưa chạy phân tích động). Xem lại khi thêm |
 | `Pinned-Dependencies` | Đã sửa ở PR workflow (`docs/PLAN.md` Phase LP2) |
 | `SAST` | CodeQL chạy mọi PR, điểm tăng dần |
 | `Code-Review`, `Branch-Protection` | Phiên điều phối áp ruleset theo ADR-0011 |
-| `CII-Best-Practices` | Phase HH |
+| `CII-Best-Practices` | Hồ sơ 17474 (Phase HH), tự hết sau khi nộp |

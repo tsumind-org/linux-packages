@@ -4,13 +4,17 @@
 
 ## Chờ chủ dự án
 
-- (không có)
+- Ủy quyền nộp hồ sơ OpenSSF 17474 (linux-packages) sau khi PR Phase HH gộp - ADR-0012 mục 2.5.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] Phase HH (hạn 10/12), KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
+- [ ] Phase HH: chỉ còn nộp hồ sơ 17474 + gắn huy hiệu. Phase KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - Phase HH: Kế hoạch huy hiệu, `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh của README, hồ sơ OpenSSF 17474 (điền thử 100%).
+  Sửa `day-len-r2.sh` gắn nhầm kiểu `application/pgp-keys` cho `Release.gpg`, kèm test. Phiếu LO-0013 (tên gói `tsumind-<ten>` trong
+  PACKAGING.md) gửi bộ quy ước, đã xử lý ở PR tsumind-standards #282.
 
 - 04/12/2026 - Lượt `xuat-ban` 47337042729 (chủ dự án duyệt) ký và đẩy kho; `tsumind-archive-keyring.gpg`, `rpm/tsumind.repo` trả 200, khoá giống
   từng byte bản cũ. Lượt `worker` 47337042681: token CI đủ quyền với cả hai zone. PR #39 gộp (workflow, README), PR #34 đóng.

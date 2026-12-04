@@ -8,7 +8,7 @@ URL=${INSTALL_SH_URL:-https://tsumind.com/install.sh}
 script=$(curl -fsSL --retry 3 "$URL") || { echo "LOI: khong tai duoc $URL"; exit 1; }
 loi=0
 for kieu in gpg asc; do
-  bien="PIN_$(tr a-z A-Z <<<"$kieu")_SHA256"
+  bien="PIN_$(tr '[:lower:]' '[:upper:]' <<<"$kieu")_SHA256"
   ghim=$(sed -nE "s/^${bien}=\"([0-9a-f]{64})\".*/\1/p" <<<"$script" | head -1)
   that=$(sha256sum "keys/tsudev-archive-keyring.$kieu" | cut -d' ' -f1)
   if [ -z "$ghim" ]; then echo "LOI: $URL khong co $bien"; loi=1

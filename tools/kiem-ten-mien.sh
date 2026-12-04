@@ -13,16 +13,16 @@ for p in / /apt/ /rpm/; do
   body=$(curl -s "$B$p"); c=$(ma "$B$p")
   if [ "$c" = 200 ] && grep -q 'Kho gói' <<<"$body" && ! grep -q 'Object not found' <<<"$body"; then ok "$p 200"; else hong "$p tra $c"; fi
 done
-[ "$(ma "$B/apt")" = 301 ] && ok "/apt -> 301" || hong "/apt khong chuyen huong"
+if [ "$(ma "$B/apt")" = 301 ]; then ok "/apt -> 301"; else hong "/apt khong chuyen huong"; fi
 c=$(ma "$B/khong-co-tep-nay"); body=$(curl -s "$B/khong-co-tep-nay")
-[ "$c" = 404 ] && grep -q 'Không tìm thấy' <<<"$body" && ok "404 tieng Viet" || hong "404 sai ($c)"
+if [ "$c" = 404 ] && grep -q 'Không tìm thấy' <<<"$body"; then ok "404 tieng Viet"; else hong "404 sai ($c)"; fi
 
 h=$(curl -sI "$B/")
 for x in Strict-Transport-Security X-Content-Type-Options Content-Security-Policy; do
-  grep -qi "^$x:" <<<"$h" && ok "header $x" || hong "thieu header $x tren /"
+  if grep -qi "^$x:" <<<"$h"; then ok "header $x"; else hong "thieu header $x tren /"; fi
 done
-grep -qi '^access-control-allow-origin: \*' < <(curl -sI "$B/catalog.json") && ok "CORS catalog.json" || hong "catalog.json thieu CORS"
+if grep -qi '^access-control-allow-origin: \*' < <(curl -sI "$B/catalog.json"); then ok "CORS catalog.json"; else hong "catalog.json thieu CORS"; fi
 
 cr=$(curl -s -D - -o /dev/null -H 'Range: bytes=0-9' "$B/apt/dists/stable/InRelease" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-range"{print $2}')
-[[ $cr =~ ^bytes\ 0-9/[0-9]+$ ]] && ok "Range: $cr" || hong "Range sai: '$cr'"
+if [[ $cr =~ ^bytes\ 0-9/[0-9]+$ ]]; then ok "Range: $cr"; else hong "Range sai: '$cr'"; fi
 exit $loi

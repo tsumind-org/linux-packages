@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD4R-linux-packages (`HD` - phiếu con của `20261203-HD4`, chủ dự án 03/12/2026)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-org/linux-packages` (`~/projects/linux-packages`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÃ XỬ LÝ
 - **Ưu tiên / hạn**: vừa - gộp vào cùng đợt với phiếu `HH1-linux-packages` (hạn 10/12/2026)
 - **Chuẩn**: bộ quy ước `13.5.0` - `docs/CERTIFICATION.md` v1.1.0, ADR-0012 mục 2.8 (trước khi phát hành đọc trên nhánh `hd4-xd4-chi-phi-0-nhan-dien`)
 
@@ -41,4 +41,7 @@ Kế hoạch huy hiệu khớp mục 2; website (nếu có) đạt mục 2.2 đi
 
 ## Kết quả `linux-packages` (04/12/2026)
 
-Chưa làm: PLAN Phase HH.
+- 1: C10, C11 ghi `không áp dụng: có phí (nguyên tắc chi phí 0)` trong `## Kế hoạch huy hiệu` (`docs/PLAN.md`).
+- 2: không phải app Windows - bỏ qua C4, C6.
+- 3: `pkg.tsumind.com` là kho gói, không phải website sản phẩm - C9 không áp dụng; không thêm DNS/thẻ xác minh.
+- 5: repo đang ở bộ quy ước 13.29.0.

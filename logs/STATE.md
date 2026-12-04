@@ -12,6 +12,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 04/12/2026 - Phase KL bước 1-2: soạn `docs/key-continuity/linux-packages.json` (khoá OpenPGP kho, vân tay
+  `388310F47FA8224D76C0A9C79745B6AF3EA33C74`), cổng `--nhap` thoát 3. Thử luồng ký bằng khoá giả chỉ nạp khoá con: cổng thoát 0.
+
 - 04/12/2026 - Phase HH xong: PR #40 gộp qua `duyet-pr.py` (ADR-0020); chủ dự án nộp hồ sơ OpenSSF 17474, đạt `passing` 100%, gắn huy hiệu.
 
 - 04/12/2026 - Phase HH: Kế hoạch huy hiệu, `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh của README, hồ sơ OpenSSF 17474 (điền thử 100%).

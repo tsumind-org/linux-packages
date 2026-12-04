@@ -463,17 +463,18 @@ def write_index(out: Path, products: list[dict], fpr: str) -> None:
         f"<li><code>{m['name']}</code> - {escape(m['description']['vi'])} (<a href=\"{escape(m['homepage'])}\">{escape(m['homepage'])}</a>){cu(m)}</li>"
         for m in products)
     html = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kho gói TsuMIND</title><style>body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
-code,pre{{font-family:ui-monospace,monospace}}pre{{background:#17171d;padding:1rem;overflow-x:auto;border-radius:8px}}a{{color:#b69cff}}</style>
+<title>Kho gói TsuMIND</title><style>:root{{color-scheme:dark}}body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
+code,pre{{font-family:ui-monospace,monospace}}p code{{overflow-wrap:anywhere}}pre{{background:#17171d;padding:1rem;overflow-x:auto;border-radius:8px}}a{{color:#b69cff}}</style>
 <h1>Kho gói APT / RPM của TsuMIND</h1>
-<p>Vân tay khóa ký: <code>{fpr}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsumind.com/apps">tsumind.com/apps</a>.</p>
+<p>Vân tay khóa ký: <code>{" ".join(fpr[i:i + 4] for i in range(0, len(fpr), 4))}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsumind.com/apps">tsumind.com/apps</a>.</p>
 <h2>Debian, Ubuntu, Mint</h2><pre>curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list
 sudo apt update &amp;&amp; sudo apt install &lt;tên-gói&gt;</pre>
 <h2>Fedora, RHEL</h2><pre>sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo
 sudo dnf install &lt;tên-gói&gt;</pre>
 <h2>Gói hiện có</h2><ul>{rows}</ul>
-<p>Danh mục máy đọc (website, script cài đặt): <a href="/catalog.json"><code>catalog.json</code></a> - chỉ gồm gói đang có trong kho.</p></html>
+<p>Danh mục máy đọc (website, script cài đặt): <a href="/catalog.json"><code>catalog.json</code></a> - chỉ gồm gói đang có trong kho.</p>
+<footer><p>An toàn: <a href="/security">bằng chứng bảo mật và cách tự kiểm</a> · <a href="/.well-known/security.txt">security.txt</a></p></footer></html>
 """
     (out / "index.html").write_text(html, encoding="utf-8")
 

@@ -28,6 +28,8 @@ class TestLocDuLieuRelease(unittest.TestCase):
             html = (Path(d) / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("<script>", html)
         self.assertNotIn('"><b>', html)
+        self.assertIn('<a href="/security">', html)
+        self.assertIn("FFFF FFFF", html)
 
 
 class TestKieuNoiDungR2(unittest.TestCase):

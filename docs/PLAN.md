@@ -32,7 +32,7 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 - [x] Lập bảng `## Kế hoạch huy hiệu` (cuối tệp này).
 - [x] Hồ sơ `docs/certification/openssf-best-practices.{json,md}`; thêm `CONTRIBUTING.md`, `CHANGELOG.md`, phần tiếng Anh của README;
       ruff và shellcheck 0 cảnh báo (sửa kiểu nội dung `Release.gpg` khi đẩy R2, kèm test). Tạo hồ sơ 17474, điền thử đạt 100% (04/12/2026).
-- [ ] Nộp hồ sơ 17474 sau khi PR gộp, khi chủ dự án ủy quyền (ADR-0012 mục 2.5); gắn huy hiệu vào README.
+- [x] Nộp hồ sơ 17474 (04/12/2026): đạt `passing` 100%; huy hiệu đã gắn vào README.
 
 ## Phase DUY - Nâng cổng bản quyền lên bản chuẩn (phiếu DUY1R)
 
@@ -46,7 +46,7 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 | Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
 | --- | --- | --- | --- | --- | --- |
-| C1 | OpenSSF Best Practices | đang soạn: điền thử 100% (17474), chờ nộp ⇒ passing ⇒ silver | `docs/certification/openssf-best-practices.md` | nộp 18/12/2026; silver 31/03/2027 | agent (👤 ủy quyền nộp) |
+| C1 | OpenSSF Best Practices | đạt passing (17474) ⇒ silver | `docs/certification/openssf-best-practices.md` | 31/03/2027 | agent |
 | C2 | OpenSSF Scorecard | đang chạy (`scorecard.yml`) | `docs/THREAT_MODEL.md` mục 2 | theo lịch | agent |
 | C3 | Chữ ký bản phát hành | không áp dụng: repo không có Release (gói và siêu dữ liệu kho đã ký GPG) | `README.md` mục "Khóa và bí mật" | - | - |
 | C9 | Search Console + Bing | không áp dụng: `pkg.tsumind.com` là kho gói, không phải website sản phẩm | - | - | - |

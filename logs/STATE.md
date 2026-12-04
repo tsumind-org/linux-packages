@@ -4,14 +4,16 @@
 
 ## Chờ chủ dự án
 
-- Phase KL: duyệt PR workflow `ky-tuyen-bo-lien-tuc-khoa.yml`, rồi chạy tay workflow với
-  `sha256=9be9236656ec2385c268de5989fc2b28e4a0912b636413b28bc4f41f99d89968` và duyệt Environment `packages` (hạn 18/12/2026).
+- [OWNER] (XD-0003) Phase KL: PR #43 gộp; lượt ký 47356722974 chờ duyệt Environment `packages` (hạn 18/12/2026). Đã gửi phiếu XD-0003 tới bộ quy ước
+  để agent tự duyệt Environment qua công cụ tất định; khi có ADR + công cụ thì agent tự duyệt, trước đó chủ dự án duyệt.
 
 ## Hàng đợi (làm từ trên xuống)
 
 - [ ] Phase KL (hạn 18/12), LP2, LP3, WEB, DUY - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 04/12/2026 - Phase DUY: nâng cổng bản quyền lên bản chuẩn (PR riêng, làn C).
 
 - 04/12/2026 - Phase KL bước 1-2: soạn `docs/key-continuity/linux-packages.json` (khoá OpenPGP kho, vân tay
   `388310F47FA8224D76C0A9C79745B6AF3EA33C74`), cổng `--nhap` thoát 3. PR #42 gộp, SHA-256 chốt `9be92366…9968`. Thử luồng ký bằng khoá giả chỉ nạp khoá con: cổng thoát 0.

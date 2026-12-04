@@ -28,6 +28,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime
+from html import escape
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parent.parent
@@ -148,6 +149,17 @@ def fill(s: str, version: str, tag: str) -> str:
     return s.replace("{version}", version).replace("{tagVersion}", tag.removeprefix("v"))
 
 
+# Phan lay tu ten the Release di vao duong dan, ten tep va sieu du lieu goi -> loc chat (PACKAGING.md muc 4).
+PHIEN_BAN = re.compile(r"[0-9][0-9A-Za-z.-]{0,63}")
+BAN_DONG_GOI = re.compile(r"[0-9A-Za-z][0-9A-Za-z.]{0,15}")
+TEN_TEP = re.compile(r"[0-9A-Za-z][0-9A-Za-z._+-]{0,199}")
+
+
+def kiem_phien_ban(version: str, revision: str, tag: str) -> None:
+    if not PHIEN_BAN.fullmatch(version) or not BAN_DONG_GOI.fullmatch(revision):
+        raise SystemExit(f"phien ban khong hop le tu the Release {tag!r}")
+
+
 def plan_product(m: dict, keep: int, dong_bang: str | None = None) -> list[dict]:
     """Toi da `keep` ban phat hanh moi nhat co tep Linux -> danh sach goi can co.
     `dong_bang` (products.json `dongBang`): the cuoi cung duoc phat hanh - Linux tam dung, ADR-0009 bo quy uoc."""
@@ -171,6 +183,7 @@ def plan_product(m: dict, keep: int, dong_bang: str | None = None) -> list[dict]
             continue
         version = mt.group("version")
         revision = (mt.groupdict().get("revision") or "1")
+        kiem_phien_ban(version, revision, r["tag_name"])
         names = {a["name"]: a["browser_download_url"] for a in r["assets"]}
         pkgs = []
         for key, a in linux_assets.items():
@@ -180,6 +193,8 @@ def plan_product(m: dict, keep: int, dong_bang: str | None = None) -> list[dict]
             fname = fill(a["file"], version, r["tag_name"])
             if fname not in names:
                 continue
+            if not TEN_TEP.fullmatch(fname):
+                raise SystemExit(f"ten tep Release khong hop le: {fname!r}")
             # Tong kiem rieng cua tep (assets.<k>.sums) uu tien hon tong kiem chung cua Release (release.sums).
             sums_name = fill(a.get("sums") or rel.get("sums", ""), version, r["tag_name"])
             deb_arch, rpm_arch = ARCH[arch]
@@ -444,7 +459,7 @@ def write_index(out: Path, products: list[dict], fpr: str) -> None:
         old = m["linux"].get("formerNames", [])
         return f" (tên cũ {', '.join(f'<code>{o}</code>' for o in old)} tự chuyển khi cập nhật)" if old else ""
     rows = "".join(
-        f"<li><code>{m['name']}</code> - {m['description']['vi']} (<a href=\"{m['homepage']}\">{m['homepage']}</a>){cu(m)}</li>"
+        f"<li><code>{m['name']}</code> - {escape(m['description']['vi'])} (<a href=\"{escape(m['homepage'])}\">{escape(m['homepage'])}</a>){cu(m)}</li>"
         for m in products)
     html = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kho gói TsuMIND</title><style>body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}

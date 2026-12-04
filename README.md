@@ -102,6 +102,8 @@ khối "Cài bằng lệnh" - không gõ tay tên gói, nên không bao giờ hi
 3. Thêm repo vào `products.json`, mở PR: CI cài thử trên 5 bản phân phối. Merge xong chuyển `apt`, `rpm` từ
    `planned` sang `channels` ở repo sản phẩm để website hiện lệnh cài.
 
+Sản phẩm tạm dừng Linux: ghim `ref` (commit khai báo) và `dongBang` (thẻ Release cuối) trong `products.json` để kho giữ gói đã phát hành.
+
 ## Giấy phép
 
 Công cụ trong repo này: Apache-2.0. Mỗi gói giữ giấy phép của sản phẩm gốc (trường `License` / `license` trong gói).

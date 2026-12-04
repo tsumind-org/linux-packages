@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Khoa khop ghim trong install.sh cua tsumind.com
         run: tools/kiem-ghim-khoa.sh
+      - name: Kiem don vi cong cu dung kho
+        run: python3 tools/test_dung_kho.py
       - name: Cai cong cu
         run: tools/cai-cong-cu.sh
       - name: Tao khoa ky tam

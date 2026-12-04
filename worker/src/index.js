@@ -21,6 +21,15 @@ const TYPES = {
   repo: 'text/plain; charset=utf-8',
 };
 
+// RFC 9116. Gia han `Expires` moi nam (cung han voi https://tsumind.com/.well-known/security.txt).
+const SECURITY_TXT = `Contact: https://github.com/tsumind-org/linux-packages/security/advisories/new
+Contact: mailto:security@tsumind.com
+Expires: 2027-11-24T00:00:00.000Z
+Preferred-Languages: vi, en
+Canonical: https://pkg.tsumind.com/.well-known/security.txt
+Policy: https://tsumind.com/security
+`;
+
 // Khoa hop le: chu, so, . _ - + ~ /; khong "..", khong "//", khong bat dau bang "/".
 const KHOA_HOP_LE = /^(?:[A-Za-z0-9._+~-]+\/)*[A-Za-z0-9._+~-]*$/;
 
@@ -122,6 +131,11 @@ export async function xuLy(request, env, ctx) {
   try { path = decodeURIComponent(url.pathname); } catch { return trang404(url.pathname); }
   let key = path.replace(/^\/+/, '');
   if (!KHOA_HOP_LE.test(key)) return trang404(path);
+  if (key === '.well-known/security.txt') {
+    return new Response(method === 'HEAD' ? null : SECURITY_TXT, {
+      headers: baoMat(new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' })),
+    });
+  }
 
   // Thu muc: `/` -> index.html; `/x/` -> x/index.html neu co, khong thi danh sach.
   if (key === '' || key.endsWith('/')) {

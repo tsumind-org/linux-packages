@@ -43,7 +43,7 @@ const env = {
     'catalog.json': { body: '{"schema":1}', ct: 'application/json', cc: 'no-cache' },
     'apt/dists/stable/InRelease': { body: 'signed', cc: 'no-cache' },
     'apt/pool/main/l/lotus-share/lotus-share_2.0.0-7_amd64.deb': { body: '0123456789', ct: 'application/vnd.debian.binary-package', cc: 'public, max-age=31536000, immutable' },
-    'rpm/tsudev.repo': { body: '[tsudev]', ct: 'text/plain; charset=utf-8' },
+    'rpm/tsumind.repo': { body: '[tsumind]', ct: 'text/plain; charset=utf-8' },
   }),
 };
 const goi = (path, init) => xuLy(new Request(`https://pkg.tsumind.com${path}`, init), env, { waitUntil() {} });
@@ -57,6 +57,15 @@ test('/ tra index.html voi header bao mat', async () => {
   assert.match(r.headers.get('Strict-Transport-Security'), /max-age=31536000/);
 });
 
+test('security.txt dung RFC 9116 va con han', async () => {
+  const r = await goi('/.well-known/security.txt');
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('Content-Type'), /^text\/plain/);
+  const t = await r.text();
+  assert.match(t, /^Contact: /m);
+  assert.ok(Date.parse(t.match(/^Expires: (.+)$/m)[1]) > Date.now());
+});
+
 test('thu muc /apt/ va /rpm/ co danh sach', async () => {
   const a = await goi('/apt/');
   assert.equal(a.status, 200);
@@ -64,7 +73,7 @@ test('thu muc /apt/ va /rpm/ co danh sach', async () => {
   assert.match(t, /href="\/apt\/dists\/"/);
   assert.match(t, /href="\/apt\/pool\/"/);
   const r = await goi('/rpm/');
-  assert.match(await r.text(), /tsudev\.repo/);
+  assert.match(await r.text(), /tsumind\.repo/);
 });
 
 test('/apt khong co dau / -> 301', async () => {

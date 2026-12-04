@@ -1,10 +1,14 @@
-# Worker phuc vu https://pkg.tsudev.com tu bucket R2 pkg-tsudev (README muc "Ten mien pkg.tsudev.com").
+# Worker phuc vu https://pkg.tsumind.com (va ten cu pkg.tsudev.com) tu bucket R2 pkg-tsudev.
 # Trien khai: .github/workflows/worker.yml (Environment `packages`, secret CLOUDFLARE_API_TOKEN).
 name = "pkg-tsudev"
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 workers_dev = false
-routes = [{ pattern = "pkg.tsudev.com/*", zone_name = "tsudev.com" }]
+# Khai DU moi host trong `routes`: `wrangler deploy` go custom domain nao khong co o day.
+routes = [
+  { pattern = "pkg.tsumind.com", custom_domain = true },
+  { pattern = "pkg.tsudev.com/*", zone_name = "tsudev.com" }, # TMNC-EXCEPTION: may da them kho con goi ten cu
+]
 
 [[r2_buckets]]
 binding = "BUCKET"

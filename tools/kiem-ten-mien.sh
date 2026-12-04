@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Kiem trang kho qua ten mien that (sau khi trien khai Worker, va moi ngay):
-#   kiem-ten-mien.sh https://pkg.tsudev.com
+#   kiem-ten-mien.sh https://pkg.tsumind.com
 # `/` va thu muc phai la trang cua kho (khong phai 404 cua R2), header bao mat co mat, Range dung, 404 tieng Viet.
 set -euo pipefail
 B=${1:?goc kho}
@@ -11,7 +11,7 @@ ma() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 
 for p in / /apt/ /rpm/; do
   body=$(curl -s "$B$p"); c=$(ma "$B$p")
-  if [ "$c" = 200 ] && grep -q 'pkg.tsudev.com\|Kho gói' <<<"$body" && ! grep -q 'Object not found' <<<"$body"; then ok "$p 200"; else hong "$p tra $c"; fi
+  if [ "$c" = 200 ] && grep -q 'Kho gói' <<<"$body" && ! grep -q 'Object not found' <<<"$body"; then ok "$p 200"; else hong "$p tra $c"; fi
 done
 [ "$(ma "$B/apt")" = 301 ] && ok "/apt -> 301" || hong "/apt khong chuyen huong"
 c=$(ma "$B/khong-co-tep-nay"); body=$(curl -s "$B/khong-co-tep-nay")

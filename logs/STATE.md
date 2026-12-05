@@ -4,14 +4,18 @@
 
 ## Chờ chủ dự án
 
+- [OWNER] Phase LP2 mục cuối: PR #55 (job `cong-kiem` trong `ci.yml`: `check-standards.sh` + cổng tên full STRICT) - mọi check xanh trừ
+  `Bảo vệ bản quyền` (chạm `.github/workflows/`, AGENTS.md B.1b) ⇒ chủ sở hữu duyệt bằng `nguyentrangtinhsu` trên GitHub rồi gộp.
+
 - [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
   `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] Mục cuối LP2: `check-standards.sh` + cổng tên (`NAMING_LEGACY=full NAMING_STRICT=1`) trong `ci.yml` - PR workflow, chủ sở hữu duyệt.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - PR #54 gộp: bộ quy ước v13.41.0 (ADR-0022 mục 2.5, XD-0008 ủy quyền agent; chủ dự án áp mẫu quyền máy bằng `ap-mau-quyen.py --ghi`).
 
 - 05/12/2026 - Phase LP3 xong: PR #52 gộp qua `duyet-pr.py` làn C (rà độc lập opus ĐẠT). `dung_kho.py` chỉ xuất tên tệp mới; Worker trả bí danh
   cùng nội dung cho `tsudev-archive-keyring.{gpg,asc}` và `rpm/tsudev.repo`. Duyệt `worker` 47484530613 trước, rồi `xuat-ban` 47484530662

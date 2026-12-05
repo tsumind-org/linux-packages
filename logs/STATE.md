@@ -6,14 +6,19 @@
 
 - [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
   `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
+- [OWNER] Duyệt Environment `packages` cho lượt `xuat-ban` 47471479930 (đưa `paused` của PR #48 lên `catalog.json`): máy chưa
+  cài `duyet-moi-truong.py` (HD-0025), agent không duyệt tay bằng `gh api`.
 
 ## Hàng đợi (làm từ trên xuống)
+
+- [ ] HD-0025 (ADR-0022): sau khi tsumind-standards PR #287 gộp ⇒ `./scripts/sync-standards.sh` lên 13.38.0, cổng đạt; lượt
+  Environment kế duyệt qua `duyet-moi-truong.py --ra-doc-lap` (khoá ký). Phiếu `20261205_HD-0025.linux-packages_quyen-agent-toan-phan.md`.
 
 - [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 05/12/2026 - HD-0024 xong: `catalog.json` thêm `paused` (true khi có `dongBang`), test `TestCatalog`, README/CHANGELOG; phiếu HD-0026
+- 05/12/2026 - HD-0024 xong (PR #48 gộp qua `duyet-pr.py`): `catalog.json` thêm `paused` (true khi có `dongBang`), test `TestCatalog`, README/CHANGELOG; phiếu HD-0026
   gửi website chính `tsumind-org/tsumind`. Lên production ở lượt `xuat-ban` kế.
 
 - 05/12/2026 - Phase WEB xong: PR #46 gộp (chủ dự án duyệt), lượt `worker` 47467637323 (chủ dự án duyệt, huỷ lượt cũ 47342270622 kẹt hàng đợi).

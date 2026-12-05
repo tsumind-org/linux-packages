@@ -6,16 +6,17 @@
 
 - [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
   `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
-- [OWNER] Phase WEB: PR #46 (trang `/security`) - mọi check xanh, không tệp nhạy cảm; lệnh duyệt `nguyentrangtinhsu` + gộp bị từ chối
-  quyền trong phiên nên chờ chủ dự án duyệt + gộp. Sau gộp: duyệt lượt `worker.yml` (Environment `packages`), kiểm
-  `curl -s https://pkg.tsumind.com/security | grep 'Báo lỗ hổng'` và header HSTS có `preload`.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] Phase WEB mục cuối: sau khi PR #46 gộp - triển khai Worker, kiểm production theo nội dung, đóng phiếu SEC2/UI2/AV1.
+- [ ] HD-0024 mục 2: `catalog.json` thêm `paused: true` cho gói có `dongBang` (test + phiếu `HD` cho website chính), đóng HD-0024.
 - [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - Phase WEB xong: PR #46 gộp (chủ dự án duyệt), lượt `worker` 47467637323 (chủ dự án duyệt, huỷ lượt cũ 47342270622 kẹt hàng đợi).
+  `/security` 200 có "Báo lỗ hổng" trên pkg.tsumind.com và pkg.tsudev.com, HSTS có `preload`, `security.txt` `Policy:` đúng, Observatory A+ 110.
+  Đóng phiếu SEC2, AV1; UI2 đóng phần A. Trang chính mới lên ở lần `xuat-ban` kế.
 
 - 05/12/2026 - Phase WEB (mã): PR #46 trang `/security` + HSTS `preload` + sửa tràn ngang 360px trang chính. Đo 04/12: SSL Labs A+ 4/4,
   Observatory A+ 110, Scorecard 7, VirusTotal 0/92, Safe Browsing sạch. `tsumind.com` chưa nộp HSTS preload (việc website chính).

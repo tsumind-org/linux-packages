@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261125-UI2 (phiếu con của `~/projects/logs/handover/20261125-UI2_ra-soat-giao-dien-web-toan-he.md`)
 - **Từ**: chủ dự án (25/11/2026), phát bởi phiên `tsudev-3e` - **Đến**: agent của repo `linux-packages`
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Phạm vi**: A + B (thuộc hệ sinh thái TsuDEV)
 - **Ủy quyền**: chủ dự án cho agent TỰ MỞ TRÌNH DUYỆT (Playwright/Chromium headless) để rà website của repo này.
 
@@ -26,3 +26,4 @@ Chưa làm: PLAN Phase WEB.
 - 05/12/2026 - Rà bằng Chromium headless 3 khổ × sáng/tối, trang chính và `/apt/`: không lỗi console. Lỗi: trang chính tràn ngang 406px ở
   khổ 360px do vân tay 40 ký tự liền - sửa bằng nhóm 4 ký tự + `overflow-wrap` (PR #46, có hiệu lực ở lần `xuat-ban` kế). Trang chính chỉ
   có nền tối (trang danh sách theo hệ thống): giữ nguyên, chờ bảng màu chung của bộ quy ước (phần B).
+- 05/12/2026 - Phần A xong (PR #46). Phần B (bảng màu, font chung) chờ bản phát hành của bộ quy ước - không còn việc riêng của repo. ĐÓNG.

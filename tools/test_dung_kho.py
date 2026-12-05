@@ -32,6 +32,24 @@ class TestLocDuLieuRelease(unittest.TestCase):
         self.assertIn("FFFF FFFF", html)
 
 
+class TestCatalog(unittest.TestCase):
+    """catalog.json: goi co dongBang (Linux tam dung) mang paused true - phieu HD-0024."""
+
+    def sp(self, ten: str, dong_bang: str | None) -> dict:
+        return {"name": ten, "release": {"repo": "o/" + ten}, "homepage": "https://x", "license": "MIT",
+                "description": {"vi": "x"}, "linux": {"command": ten}, "dongBang": dong_bang}
+
+    def goi(self, ten: str) -> dict:
+        return {"name": ten, "version": "1.0", "revision": "1", "arch": "x64", "tag": "v1.0",
+                "published": "2026-11-01T00:00:00Z", "deb": f"{ten}_1.0-1_amd64.deb",
+                "rpm": f"{ten}-1.0-1.x86_64.rpm", "deb_arch": "amd64", "rpm_arch": "x86_64"}
+
+    def test_paused(self):
+        cat = dung_kho.build_catalog([self.sp("a", "v1.0"), self.sp("b", None)], [self.goi("a"), self.goi("b")], "f" * 40)
+        self.assertEqual({p["name"]: p["paused"] for p in cat["packages"]}, {"a": True, "b": False})
+        self.assertEqual(cat["schema"], 1)
+
+
 class TestKieuNoiDungR2(unittest.TestCase):
     """tools/day-len-r2.sh: kieu noi dung ghi kem moi object khi day len R2."""
 

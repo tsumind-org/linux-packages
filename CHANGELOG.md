@@ -7,6 +7,8 @@ _Tiếng Việt: thay đổi ảnh hưởng người dùng kho, ghi theo ngày; 
 
 ## 05/12/2026
 
+- `catalog.json` adds `paused` to each package: `true` when Linux releases of that app are paused (the package stays installable
+  but gets no new versions). Currently `tsudev-files`, `tsudev-luyen-go-phim` and `tsudev-sound-db`.
 - New page `https://pkg.tsumind.com/security`: how to report a vulnerability, third-party evidence with links and dates (OpenSSF, SSL Labs,
   HTTP Observatory, VirusTotal, Safe Browsing) and how to check the signing key. `security.txt` now points `Policy:` to it.
 - HSTS header adds `preload`. The front page links to `/security` and no longer scrolls sideways on narrow phones.

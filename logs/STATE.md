@@ -9,10 +9,14 @@
 - [OWNER] Duyệt Environment `packages` cho lượt `xuat-ban` 47471479930 (đưa `paused` của PR #48 lên `catalog.json`): máy chưa
   cài `duyet-moi-truong.py` (HD-0025), agent không duyệt tay bằng `gh api`.
 
+- [OWNER] PR #50 (đồng bộ bộ quy ước v13.38.0, HD-0025 mục 1): check xanh; `scripts/check-standards.sh` trùng byte tag v13.38.0,
+  `MANIFEST.sha256` trùng tag, diff chỉ thêm kiểm tra cho repo trung tâm. Bộ phân loại chặn `duyet-pr.py --gop` làn B
+  (`[Undermining Oversight]`) ⇒ chờ chủ dự án duyệt + gộp.
+
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] HD-0025 (ADR-0022): sau khi tsumind-standards PR #287 gộp ⇒ `./scripts/sync-standards.sh` lên 13.38.0, cổng đạt; lượt
-  Environment kế duyệt qua `duyet-moi-truong.py --ra-doc-lap` (khoá ký). Phiếu `20261205_HD-0025.linux-packages_quyen-agent-toan-phan.md`.
+- [ ] HD-0025 (ADR-0022): sau PR #50 và khi `duyet-moi-truong.py` đã cài ⇒ duyệt lượt `xuat-ban` 47471479930 qua công cụ kèm
+  `--ra-doc-lap` (khoá ký), ghi một dòng STATE, đóng phiếu `20261205_HD-0025.linux-packages_quyen-agent-toan-phan.md`.
 
 - [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 

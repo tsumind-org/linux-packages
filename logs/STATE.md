@@ -9,9 +9,15 @@
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
+- [ ] Mục cuối LP2: `check-standards.sh` + cổng tên (`NAMING_LEGACY=full NAMING_STRICT=1`) trong `ci.yml` - PR workflow, chủ sở hữu duyệt.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - Phase LP3 xong: PR #52 gộp qua `duyet-pr.py` làn C (rà độc lập opus ĐẠT). `dung_kho.py` chỉ xuất tên tệp mới; Worker trả bí danh
+  cùng nội dung cho `tsudev-archive-keyring.{gpg,asc}` và `rpm/tsudev.repo`. Duyệt `worker` 47484530613 trước, rồi `xuat-ban` 47484530662
+  (Environment `packages`, `duyet-moi-truong.py --ra-doc-lap`, subagent opus ĐẠT, diff `745189e..3bdb4cd`): bước 5 xoá 3 object tên cũ, sau đó 3 URL cũ
+  vẫn 200 trên `pkg.tsumind.com` và `pkg.tsudev.com`, khoá trùng từng byte; cài thật 8/8. Cổng tên full + STRICT đạt (chưa chạy trong CI - mục cuối LP2).
+  Giữa phiên token `gh` của `tsumind-tsudev` trả 401; chủ dự án đã chạy `gh auth refresh`.
 
 - 05/12/2026 - HD-0025 xong: PR #50 (bộ quy ước v13.38.0) gộp qua `duyet-pr.py` làn B. Duyệt lượt `xuat-ban` 47479495063,
   Environment `packages`, qua `duyet-moi-truong.py --ra-doc-lap` (subagent opus ĐẠT, diff `25e7c61..7a4d936`), lý do: xuất bản PR #48, #50.

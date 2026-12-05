@@ -20,8 +20,12 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase LP3 - Dọn tên cũ (sau khi website đổi xong, phiếu WEB-0005)
 
-- [ ] Bỏ `tsudev-archive-keyring.*` và `rpm/tsudev.repo` khỏi kho. Siết `allowlist-legacy.txt`.
-- [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt và bật trong CI.
+- [x] Bỏ `tsudev-archive-keyring.*` và `rpm/tsudev.repo` khỏi kho (`dung_kho.py` chỉ xuất tên mới); Worker trả bí danh cùng nội dung
+      cho ba URL cũ (máy RPM cũ tải lại `gpgkey` sau `dnf clean all`). `keys/` giữ tên tệp (cổng bản quyền bảo vệ). Siết `allowlist-legacy.txt`
+      (bỏ `^worker/`, `^tools/`, từng dòng ghi `TMNC-EXCEPTION`).
+- [x] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt.
+- [ ] Triển khai: lượt `worker` (bí danh) duyệt và xác nhận 200 TRƯỚC lượt `xuat-ban` (bước 5 xoá object tên cũ trên R2); kiểm 3 URL cũ trên cả hai host.
+- [ ] Bật cổng tên trong CI: gộp vào mục cuối LP2 (`ci.yml`, PR chủ sở hữu duyệt).
 
 ## Phase KL - Tuyên bố liên tục khoá ký (phiếu DP-0005, hạn 18/12/2026)
 

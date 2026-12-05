@@ -24,7 +24,7 @@ loai() {
 if [ "${1:-}" = --loai ]; then loai "${2:?tep}"; exit 0; fi
 
 site=${1:?thu muc kho}
-BUCKET=${BUCKET:-pkg-tsudev}
+BUCKET=${BUCKET:-pkg-tsudev}  # TMNC-EXCEPTION: ten bucket R2
 BASE=${BASE:-https://pkg.tsumind.com}
 : "${CLOUDFLARE_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?thieu secret R2_ACCESS_KEY_ID}" "${R2_SECRET_ACCESS_KEY:?thieu secret R2_SECRET_ACCESS_KEY}"
 export AWS_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY AWS_DEFAULT_REGION=auto

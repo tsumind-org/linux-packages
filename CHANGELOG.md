@@ -11,6 +11,9 @@ _Tiếng Việt: thay đổi ảnh hưởng người dùng kho, ghi theo ngày; 
   but gets no new versions). Currently `tsudev-files`, `tsudev-luyen-go-phim` and `tsudev-sound-db`.
 - New page `https://pkg.tsumind.com/security`: how to report a vulnerability, third-party evidence with links and dates (OpenSSF, SSL Labs,
   HTTP Observatory, VirusTotal, Safe Browsing) and how to check the signing key. `security.txt` now points `Policy:` to it.
+- The old setup files (`tsudev-archive-keyring.gpg`, `.asc`, `rpm/tsudev.repo`) are no longer stored in the repository or listed in
+  its directory pages. Their URLs still answer with the same content as the new files, so machines set up before 04/12/2026 keep
+  working, including `dnf` re-downloading the key after `dnf clean all`. New setups use the `tsumind-*` files.
 - HSTS header adds `preload`. The front page links to `/security` and no longer scrolls sideways on narrow phones.
 
 ## 04/12/2026

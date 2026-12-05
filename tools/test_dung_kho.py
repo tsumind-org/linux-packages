@@ -50,6 +50,23 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(cat["schema"], 1)
 
 
+class TestKhoaCongKhai(unittest.TestCase):
+    def test_chi_xuat_ten_moi_trung_tung_byte(self):
+        kd = dung_kho.GOC / "keys"
+        goc = kd / f"{dung_kho.TEP_KHOA_GIT}.gpg"
+        cot = subprocess.run(["gpg", "--show-keys", "--with-colons", str(goc)],
+                             capture_output=True, text=True, check=True).stdout
+        fpr = next(d.split(":")[9] for d in cot.splitlines() if d.startswith("fpr:"))
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            dung_kho.publish_keys(out, fpr)
+            self.assertEqual(sorted(f.name for f in out.iterdir()),
+                             [f"{dung_kho.TEN_KHOA}.asc", f"{dung_kho.TEN_KHOA}.gpg"])
+            for duoi in ("gpg", "asc"):
+                self.assertEqual((out / f"{dung_kho.TEN_KHOA}.{duoi}").read_bytes(),
+                                 (kd / f"{dung_kho.TEP_KHOA_GIT}.{duoi}").read_bytes())
+
+
 class TestKieuNoiDungR2(unittest.TestCase):
     """tools/day-len-r2.sh: kieu noi dung ghi kem moi object khi day len R2."""
 

@@ -17,9 +17,9 @@ function bucketGia(tep) {
     return o;
   };
   return {
-    async head(k) { return tep[k] ? { ...obj(k, tep[k].body, tep[k]), body: undefined } : null; },
+    async head(k) { return Object.hasOwn(tep, k) ? { ...obj(k, tep[k].body, tep[k]), body: undefined } : null; },
     async get(k, { range } = {}) {
-      const t = tep[k]; if (!t) return null;
+      const t = Object.hasOwn(tep, k) ? tep[k] : null; if (!t) return null;
       if (range) {
         if (!Number.isInteger(range.offset) || !Number.isInteger(range.length)) throw new Error('range phai la offset/length');
         return obj(k, t.body, t, range);
@@ -46,6 +46,8 @@ const env = {
     'apt/dists/stable/InRelease': { body: 'signed', cc: 'no-cache' },
     'apt/pool/main/l/lotus-share/lotus-share_2.0.0-7_amd64.deb': { body: '0123456789', ct: 'application/vnd.debian.binary-package', cc: 'public, max-age=31536000, immutable' },
     'rpm/tsumind.repo': { body: '[tsumind]', ct: 'text/plain; charset=utf-8' },
+    'tsumind-archive-keyring.gpg': { body: 'KHOA-NHI-PHAN', ct: 'application/pgp-keys' },
+    'tsumind-archive-keyring.asc': { body: '-----BEGIN PGP PUBLIC KEY BLOCK-----', ct: 'application/pgp-keys' },
   }),
 };
 const goi = (path, init) => xuLy(new Request(`https://pkg.tsumind.com${path}`, init), env, { waitUntil() {} });
@@ -186,4 +188,24 @@ test('/security co noi dung that, moi bang chung co lien ket kiem chung', async 
 test('security.txt tro Policy toi /security cua kho', async () => {
   const t = await (await goi('/.well-known/security.txt')).text();
   assert.match(t, /^Policy: https:\/\/pkg\.tsumind\.com\/security$/m);
+});
+
+test('ten tep cu (LP3) tra cung noi dung ten moi, khong 404', async () => {
+  const cap = [
+    ['/tsudev-archive-keyring.gpg', '/tsumind-archive-keyring.gpg'], // TMNC-EXCEPTION: ten tep da cong bo
+    ['/tsudev-archive-keyring.asc', '/tsumind-archive-keyring.asc'], // TMNC-EXCEPTION: ten tep da cong bo
+    ['/rpm/tsudev.repo', '/rpm/tsumind.repo'], // TMNC-EXCEPTION: ten tep da cong bo
+  ];
+  for (const [cu, moi] of cap) {
+    const a = await goi(cu);
+    const b = await goi(moi);
+    assert.equal(a.status, 200, cu);
+    assert.equal(await a.text(), await b.text(), cu);
+    assert.equal(a.headers.get('Content-Type'), b.headers.get('Content-Type'), cu);
+    assert.equal(a.headers.get('ETag'), b.headers.get('ETag'), cu);
+    assert.equal((await goi(cu, { method: 'HEAD' })).status, 200, cu);
+  }
+  // Chi dung ba ten: ten cu khac van 404, khong co bi danh theo mau.
+  assert.equal((await goi('/rpm/tsudev.repo.bak')).status, 404); // TMNC-EXCEPTION: ten tep da cong bo
+  assert.equal((await goi('/toString')).status, 404);
 });

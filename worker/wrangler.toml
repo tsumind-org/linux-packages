@@ -1,6 +1,6 @@
-# Worker phuc vu https://pkg.tsumind.com (va ten cu pkg.tsudev.com) tu bucket R2 pkg-tsudev.
+# Worker phuc vu https://pkg.tsumind.com (va ten cu pkg.tsudev.com) tu bucket R2 pkg-tsudev.  # TMNC-EXCEPTION: ten Worker/bucket tren Cloudflare
 # Trien khai: .github/workflows/worker.yml (Environment `packages`, secret CLOUDFLARE_API_TOKEN).
-name = "pkg-tsudev"
+name = "pkg-tsudev"  # TMNC-EXCEPTION: ten Worker/bucket tren Cloudflare
 main = "src/index.js"
 compatibility_date = "2026-10-01"
 workers_dev = false
@@ -12,7 +12,7 @@ routes = [
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "pkg-tsudev"
+bucket_name = "pkg-tsudev"  # TMNC-EXCEPTION: ten Worker/bucket tren Cloudflare
 
 [observability]
 enabled = true

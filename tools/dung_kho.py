@@ -39,7 +39,7 @@ ARCH = {"x64": ("amd64", "x86_64"), "arm64": ("arm64", "aarch64")}
 UA = "tsumind-linux-packages/1"
 # Ten tep cong bo truoc khi doi ten: cung noi dung, giu toi khi install.sh va workflow doi xong (docs/PLAN.md LP3).
 TEN_KHOA = "tsumind-archive-keyring"
-TEN_KHOA_CU = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep khoa da cong bo
+TEP_KHOA_GIT = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep trong keys/ (cong ban quyen bao ve); kho chi xuat ten moi
 
 
 def log(*a: object) -> None:
@@ -101,7 +101,7 @@ def load_manifest(entry: dict, manifest_dir: Path | None) -> dict:
     return json.loads(http_get(url))
 
 
-TEN_GOI = r"tsu[a-z0-9]+(?:-[a-z0-9]+)*"  # slug san pham (tsufiles); ten cu tsudev-* van hop le
+TEN_GOI = r"tsu[a-z0-9]+(?:-[a-z0-9]+)*"  # slug san pham (tsufiles); ten cu tsudev-* van hop le  # TMNC-EXCEPTION: ten goi da phat hanh
 
 
 def validate(m: dict, entry: dict) -> None:
@@ -326,7 +326,7 @@ def build_one(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> None:
     stage = work / f"stage-{p['name']}-{p['version']}-{p['arch']}"
     (stage / "tar").mkdir(parents=True)
     safe_extract(dl, stage / "tar")
-    # `root`: thu muc goc ben trong tar (vd tsudev-files-<tag>-linux-x64/) - noi dung cua no vao /opt/<goi>.
+    # `root`: thu muc goc ben trong tar (vd tsudev-files-<tag>-linux-x64/) - noi dung cua no vao /opt/<goi>.  # TMNC-EXCEPTION: ten goi da phat hanh
     if p.get("root") and not duong_dan_an_toan(p["root"]):
         raise SystemExit(f"{p['asset']}: root khong hop le: {p['root']}")
     root = stage / "tar" / p["root"] if p.get("root") else stage / "tar"
@@ -433,15 +433,15 @@ def rpm_metadata(out: Path, key: str) -> None:
     gpg(key, "--armor", "--detach-sign", "-o", str(md) + ".asc", str(md))
     repo = (f"[tsumind]\nname=TsuMIND\nbaseurl={BASE_URL}/rpm\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\n"
             f"gpgkey={BASE_URL}/{TEN_KHOA}.asc\nmetadata_expire=6h\n")
-    for ten in ("tsumind.repo", "tsudev.repo"):  # TMNC-EXCEPTION: tsudev.repo la ten tep da cong bo
-        (rp / ten).write_text(repo, encoding="utf-8")
+    # Ten cu rpm/tsudev.repo khong con trong kho: Worker tra bi danh toi tsumind.repo (may cai tu truoc).  # TMNC-EXCEPTION: ten tep da cong bo
+    (rp / "tsumind.repo").write_text(repo, encoding="utf-8")
 
 
 def publish_keys(out: Path, key: str) -> None:
     """Khoa cong khai: dung ban da commit o keys/ neu dung la khoa dang ky (giu nguyen tung byte),
     neu khong (CI dung khoa tam) thi xuat tu GNUPGHOME."""
     kd = GOC / "keys"
-    pub = kd / f"{TEN_KHOA_CU}.gpg"
+    pub = kd / f"{TEP_KHOA_GIT}.gpg"
     shown = ""
     if pub.exists():
         shown = subprocess.run(["gpg", "--show-keys", "--with-colons", str(pub)],
@@ -449,10 +449,9 @@ def publish_keys(out: Path, key: str) -> None:
     for duoi, kieu in (("gpg", []), ("asc", ["--armor"])):
         moi = out / f"{TEN_KHOA}.{duoi}"
         if f"fpr:::::::::{key.upper()}:" in shown:
-            shutil.copyfile(kd / f"{TEN_KHOA_CU}.{duoi}", moi)
+            shutil.copyfile(kd / f"{TEP_KHOA_GIT}.{duoi}", moi)
         else:
             run(["gpg", "--batch", "--yes", *kieu, "--export", "-o", str(moi), key])
-        shutil.copyfile(moi, out / f"{TEN_KHOA_CU}.{duoi}")
 
 
 def write_index(out: Path, products: list[dict], fpr: str) -> None:
@@ -634,7 +633,7 @@ def cmd_build(args) -> None:
                     build_one(byname[p["name"]], p, work, out, args.nfpm)
                     rebuilt_rpm.append(out / rpm_path(p))
                 except BoCucCu as e:
-                    # Ban CU dong goi theo bo cuc truoc (vd tsudev-files 2.4.0 co filee-cli, khai bao hien tai la
+                    # Ban CU dong goi theo bo cuc truoc (vd tsudev-files 2.4.0 co filee-cli, khai bao hien tai la  # TMNC-EXCEPTION: ten goi da phat hanh
                     # tsufiles-cli tu 2.4.1): khong dung lai duoc theo package.json moi - lay goi DA PHAT HANH, da ky.
                     # Ban moi nhat KHONG bao gio di nhanh nay: no phai khop khai bao hien tai.
                     if p["tag"] == newest[p["name"]] or not all(http_exists(f"{BASE_URL}/{r}") for r in paths):

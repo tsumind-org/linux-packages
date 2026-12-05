@@ -1,4 +1,4 @@
-// Worker phuc vu https://pkg.tsumind.com tu bucket R2 `pkg-tsudev` (binding BUCKET).
+// Worker phuc vu https://pkg.tsumind.com tu bucket R2 `pkg-tsudev` (binding BUCKET). // TMNC-EXCEPTION: ten bucket
 //
 // Vi sao can: ten mien tuy chinh cua R2 khong co "tai lieu chi muc" - `/`, `/apt/`, `/rpm/` tra trang 404 cua R2.
 // Worker nay: `/` -> index.html, thu muc -> danh sach sinh tu R2, 404 tieng Viet, header bao mat, CORS cho du lieu
@@ -31,6 +31,15 @@ Preferred-Languages: vi, en
 Canonical: https://pkg.tsumind.com/.well-known/security.txt
 Policy: https://pkg.tsumind.com/security
 `;
+
+// Ten tep da cong bo truoc khi doi ten (LP3): khong con trong bucket, tra cung noi dung voi ten moi. May RPM cai tu
+// truoc co /etc/yum.repos.d/tsudev.repo voi gpgkey=.../tsudev-archive-keyring.asc; `dnf clean all` + repo_gpgcheck=1 lam dnf  // TMNC-EXCEPTION: ten tep da cong bo
+// tai lai khoa theo URL nay - 404 la kho cua ho hong im lang. Tra thang (khong 301) de moi trinh tai deu chay.
+const BI_DANH = {
+  'tsudev-archive-keyring.gpg': 'tsumind-archive-keyring.gpg', // TMNC-EXCEPTION: ten tep da cong bo
+  'tsudev-archive-keyring.asc': 'tsumind-archive-keyring.asc', // TMNC-EXCEPTION: ten tep da cong bo
+  'rpm/tsudev.repo': 'rpm/tsumind.repo', // TMNC-EXCEPTION: ten tep da cong bo
+};
 
 // Khoa hop le: chu, so, . _ - + ~ /; khong "..", khong "//", khong bat dau bang "/".
 const KHOA_HOP_LE = /^(?:[A-Za-z0-9._+~-]+\/)*[A-Za-z0-9._+~-]*$/;
@@ -133,6 +142,7 @@ export async function xuLy(request, env, ctx) {
   try { path = decodeURIComponent(url.pathname); } catch { return trang404(url.pathname); }
   let key = path.replace(/^\/+/, '');
   if (!KHOA_HOP_LE.test(key)) return trang404(path);
+  if (Object.hasOwn(BI_DANH, key)) key = BI_DANH[key];
   if (key === '.well-known/security.txt') {
     return new Response(method === 'HEAD' ? null : SECURITY_TXT, {
       headers: baoMat(new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' })),

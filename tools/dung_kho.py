@@ -37,7 +37,7 @@ MAINTAINER = "TsuMIND <contact@tsumind.com>"
 # Kien truc trong package.json -> (deb, rpm)
 ARCH = {"x64": ("amd64", "x86_64"), "arm64": ("arm64", "aarch64")}
 UA = "tsumind-linux-packages/1"
-# Ten tep cong bo truoc khi doi ten: cung noi dung, giu toi khi install.sh va workflow doi xong (docs/PLAN.md LP3).
+# Kho chi xuat ten tep moi; URL ten cu (LP3) do Worker tra bi danh (worker/src/index.js BI_DANH).
 TEN_KHOA = "tsumind-archive-keyring"
 TEP_KHOA_GIT = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep trong keys/ (cong ban quyen bao ve); kho chi xuat ten moi
 

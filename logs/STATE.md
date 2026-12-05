@@ -9,6 +9,7 @@
 
 ## Hàng đợi (làm từ trên xuống)
 
+- [ ] HD-0024 mục 2: `catalog.json` thêm `paused: true` cho gói có `dongBang` (test + phiếu `HD` cho website chính), đóng HD-0024.
 - [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)

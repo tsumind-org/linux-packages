@@ -524,6 +524,8 @@ def build_catalog(products: list[dict], plan: list[dict], fpr: str) -> dict:
             "command": m["linux"]["command"],
             "commands": [m["linux"]["command"], *m["linux"].get("links", {})],
             "formerNames": m["linux"].get("formerNames", []),
+            # Nen tang Linux tam dung (products.json dongBang, ADR-0009 bo quy uoc): goi van o kho, khong co ban moi.
+            "paused": bool(m.get("dongBang")),
             "arch": sorted(p["arch"] for p in latest),
             "deb": {"arch": sorted(p["deb_arch"] for p in latest),
                     "files": [f"{BASE_URL}/{deb_path(p)}" for p in latest]},
@@ -588,6 +590,8 @@ def collect(args) -> tuple[list[dict], list[dict]]:
         if not wants_linux(m):
             log(f"bo qua {m['name']}: khong khai bao kenh apt/rpm")
             continue
+        # Ghi lai the dong bang de catalog.json danh dau goi tam dung (paused) - phieu HD-0024.
+        m["dongBang"] = e.get("dongBang")
         products.append(m)
         plan += plan_product(m, args.keep, e.get("dongBang"))
     return products, plan

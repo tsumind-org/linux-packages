@@ -9,10 +9,12 @@
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] HD-0024 mục 2: `catalog.json` thêm `paused: true` cho gói có `dongBang` (test + phiếu `HD` cho website chính), đóng HD-0024.
 - [ ] LP3: SẴN SÀNG - tsumind #495, #496 lên production (deploy-2026.12.05.1); đã kiểm 05/12/2026: `install.sh` có `PKG_BASE="https://pkg.tsumind.com"`, `/apps` hết `pkg.tsudev.com`, `key-continuity/linux-packages.json(+.sig)` 200 trên tsumind.com và tsudev.com, trùng byte với repo. Rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 05/12/2026 - HD-0024 xong: `catalog.json` thêm `paused` (true khi có `dongBang`), test `TestCatalog`, README/CHANGELOG; phiếu HD-0026
+  gửi website chính `tsumind-org/tsumind`. Lên production ở lượt `xuat-ban` kế.
 
 - 05/12/2026 - Phase WEB xong: PR #46 gộp (chủ dự án duyệt), lượt `worker` 47467637323 (chủ dự án duyệt, huỷ lượt cũ 47342270622 kẹt hàng đợi).
   `/security` 200 có "Báo lỗ hổng" trên pkg.tsumind.com và pkg.tsudev.com, HSTS có `preload`, `security.txt` `Policy:` đúng, Observatory A+ 110.

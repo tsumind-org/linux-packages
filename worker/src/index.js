@@ -5,6 +5,8 @@
 // cong khai, Range + ETag/If-* chuyen thang cho R2 (apt/dnf tai tiep), goi .deb/.rpm (bat bien) dem o bien Cloudflare.
 // Khong ghi gi vao bucket; chi GET/HEAD/OPTIONS.
 
+import { thanTrangSecurity } from './security.js';
+
 const HTML_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
@@ -27,14 +29,14 @@ Contact: mailto:security@tsumind.com
 Expires: 2027-11-24T00:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://pkg.tsumind.com/.well-known/security.txt
-Policy: https://tsumind.com/security
+Policy: https://pkg.tsumind.com/security
 `;
 
 // Khoa hop le: chu, so, . _ - + ~ /; khong "..", khong "//", khong bat dau bang "/".
 const KHOA_HOP_LE = /^(?:[A-Za-z0-9._+~-]+\/)*[A-Za-z0-9._+~-]*$/;
 
 function baoMat(h, html) {
-  h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('X-Frame-Options', 'DENY');
@@ -135,6 +137,12 @@ export async function xuLy(request, env, ctx) {
     return new Response(method === 'HEAD' ? null : SECURITY_TXT, {
       headers: baoMat(new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' })),
     });
+  }
+
+  if (key === 'security' || key === 'security/') {
+    if (key === 'security/') return new Response(null, { status: 301, headers: baoMat(new Headers({ Location: '/security' })) });
+    const r = traHtml(200, khungHtml('An toàn và bảo mật - pkg.tsumind.com', thanTrangSecurity(esc)), { 'Cache-Control': 'public, max-age=3600' });
+    return method === 'HEAD' ? new Response(null, { status: 200, headers: r.headers }) : r;
   }
 
   // Thu muc: `/` -> index.html; `/x/` -> x/index.html neu co, khong thi danh sach.

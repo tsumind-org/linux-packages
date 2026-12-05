@@ -22,3 +22,7 @@
 ## Kết quả `linux-packages` (04/12/2026)
 
 Chưa làm: PLAN Phase WEB.
+
+- 05/12/2026 - Rà bằng Chromium headless 3 khổ × sáng/tối, trang chính và `/apt/`: không lỗi console. Lỗi: trang chính tràn ngang 406px ở
+  khổ 360px do vân tay 40 ký tự liền - sửa bằng nhóm 4 ký tự + `overflow-wrap` (PR #46, có hiệu lực ở lần `xuat-ban` kế). Trang chính chỉ
+  có nền tối (trang danh sách theo hệ thống): giữ nguyên, chờ bảng màu chung của bộ quy ước (phần B).

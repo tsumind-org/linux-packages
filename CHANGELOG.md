@@ -5,6 +5,12 @@ entries are dated. Notes for each app version are in the GitHub Releases of that
 
 _Tiếng Việt: thay đổi ảnh hưởng người dùng kho, ghi theo ngày; ghi chú từng phiên bản app nằm ở Release của app đó._
 
+## 05/12/2026
+
+- New page `https://pkg.tsumind.com/security`: how to report a vulnerability, third-party evidence with links and dates (OpenSSF, SSL Labs,
+  HTTP Observatory, VirusTotal, Safe Browsing) and how to check the signing key. `security.txt` now points `Policy:` to it.
+- HSTS header adds `preload`. The front page links to `/security` and no longer scrolls sideways on narrow phones.
+
 ## 04/12/2026
 
 - The repository moved to `https://pkg.tsumind.com`. New setup files: `tsumind-archive-keyring.gpg`, `tsumind-archive-keyring.asc` and

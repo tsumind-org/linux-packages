@@ -42,7 +42,10 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase WEB - Trang kho (phiếu SEC2, UI2, AV1)
 
-- [ ] Trang `/security`, rà giao diện trang chính, kiểm tên miền trên VirusTotal và Safe Browsing.
+- [x] Đo 04/12/2026: SSL Labs A+ 4/4, Observatory A+ 110, Scorecard 7, BP passing, VirusTotal 0/92, Safe Browsing sạch.
+- [x] Trang `/security` trong Worker (dữ liệu `worker/security/trust.json`, test chặn khuôn sai và ngày đo quá 120 ngày), HSTS `preload`,
+      `security.txt` `Policy:` trỏ về trang; rà giao diện trang chính (sửa tràn ngang 360px), liên kết chân trang.
+- [ ] Gộp PR, triển khai Worker, kiểm production theo NỘI DUNG; trang chính đổi ở lần `xuat-ban` kế.
 
 ## Kế hoạch huy hiệu
 

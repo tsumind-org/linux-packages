@@ -24,3 +24,6 @@ E4 security.txt (THIẾU) · thêm `preload` vào HSTS (đang thiếu) · E3 ch�
 ## Kết quả `linux-packages` (04/12/2026)
 
 Đã có `SECURITY.md` và `/.well-known/security.txt` (PR #37). Còn trang `/security`: PLAN Phase WEB.
+
+- 05/12/2026 - Trang `/security` + HSTS `preload` + `security.txt` `Policy:` trỏ về trang (PR #46, chờ chủ dự án gộp rồi triển khai). Dữ liệu
+  `worker/security/trust.json`: SSL Labs A+ 4/4, Observatory A+ 110, Scorecard 7, BP 17474 passing, VirusTotal 0/92, Safe Browsing sạch, PVR bật.

@@ -1,0 +1,23 @@
+{
+  "$comment": "Nguồn chân lý của https://pkg.tsumind.com/security (phiếu SEC2). Chỉ ghi số đo THẬT kèm liên kết trang kết quả của bên thứ ba + ngày đo. worker/test kiểm khuôn (kiemTrust) trước khi triển khai.",
+  "evidence": [
+    { "id": "E1", "status": "passing (100%)", "url": "https://www.bestpractices.dev/projects/17474", "measured": "2026-12-04" },
+    { "id": "E2", "status": "7 / 10", "url": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/linux-packages", "measured": "2026-12-04" },
+    { "id": "E3", "status": "InRelease, Release.gpg, repomd.xml.asc và từng gói .rpm ký bằng khoá kho; tuyên bố liên tục khoá đã ký", "url": "https://github.com/tsumind-org/linux-packages/tree/main/docs/key-continuity", "measured": "2026-12-04" },
+    { "id": "E4", "status": "RFC 9116, hạn 2027-11-24", "url": "https://pkg.tsumind.com/.well-known/security.txt", "measured": "2026-12-04" },
+    { "id": "E5", "status": "A+ (4/4 điểm cuối)", "url": "https://www.ssllabs.com/ssltest/analyze.html?d=pkg.tsumind.com&hideResults=on", "measured": "2026-12-04" },
+    { "id": "E6", "status": "A+ (110, 12/12)", "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=pkg.tsumind.com", "measured": "2026-12-04" },
+    { "id": "E7", "status": "header có preload; tsumind.com chưa nộp danh sách (unknown)", "url": "https://hstspreload.org/?domain=tsumind.com", "measured": "2026-12-04" },
+    { "id": "E10", "status": "SECURITY.md + Private vulnerability reporting bật", "url": "https://github.com/tsumind-org/linux-packages/security", "measured": "2026-12-04" },
+    { "id": "AV1", "status": "0 / 92 hãng gắn cờ", "url": "https://www.virustotal.com/gui/domain/pkg.tsumind.com/detection", "measured": "2026-12-04" },
+    { "id": "AV2", "status": "Không phát hiện nội dung không an toàn", "url": "https://transparencyreport.google.com/safe-browsing/search?url=pkg.tsumind.com", "measured": "2026-12-04" }
+  ],
+  "missing": [
+    { "id": "E8", "reason": "không áp dụng - kho chỉ phân phối gói Linux, không có tệp chạy Windows để ký Authenticode." },
+    { "id": "E9", "reason": "không áp dụng - kho không có thanh toán hay biểu mẫu; đăng ký Tín nhiệm mạng làm ở website chính tsumind.com." }
+  ],
+  "key": {
+    "fingerprint": "388310F47FA8224D76C0A9C79745B6AF3EA33C74",
+    "continuity": "https://github.com/tsumind-org/linux-packages/blob/main/docs/key-continuity/linux-packages.json"
+  }
+}

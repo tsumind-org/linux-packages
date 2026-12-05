@@ -16,7 +16,7 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 - [x] PR #39 (workflow, README) gộp sau lần xuất bản có tên tệp mới.
 - [x] Đóng PR Dependabot #34 (đã gộp phần nâng action vào PR trên).
 - [x] Chạy `tools/test_dung_kho.py` trong `ci.yml`.
-- [ ] Chạy `check-standards.sh` và cổng tên trong `ci.yml` (sau LP3).
+- [x] Chạy `check-standards.sh` và cổng tên (`NAMING_LEGACY=full NAMING_STRICT=1`) trong `ci.yml`, job `cong-kiem`.
 
 ## Phase LP3 - Dọn tên cũ (sau khi website đổi xong, phiếu WEB-0005)
 

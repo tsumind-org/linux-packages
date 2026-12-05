@@ -7,6 +7,19 @@ on:
 permissions:
   contents: read
 jobs:
+  cong-kiem:
+    name: Cong bo quy uoc va ten (LP2)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Cong bo quy uoc
+        run: ./scripts/check-standards.sh
+      - name: Cong ten (moi dang ten cu, chan)
+        env:
+          NAMING_LEGACY: full
+          NAMING_STRICT: '1'
+        run: .standards/scripts/check-naming.sh
+
   worker:
     name: Worker pkg.tsumind.com (kiem don vi + dong goi)
     runs-on: ubuntu-24.04

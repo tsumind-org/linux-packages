@@ -19,3 +19,5 @@
 # Tạo khoá kho: tên tệp khoá đã công bố, thư mục sao lưu ngoại tuyến hiện có, uid khoá (khoá không đổi theo D-18).
 ^tools/tao-khoa-gpg-kho.sh:
 # worker/, tools/ còn lại: không còn ngoại lệ cả thư mục (LP3) - dòng nào buộc giữ tên cũ ghi `TMNC-EXCEPTION: <lý do>`.
+# Bảng đổi tên của cổng bản quyền (cặp [cũ, mới], ADR-0001): phải ghi đúng tên cũ, JSON không có chú thích để miễn từng dòng.
+^config/ban-quyen\.json:[0-9]*: *"[^"]*tsudev-\(org\|tsudev\)[^"]*",$

@@ -24,8 +24,7 @@ const TYPES = {
 };
 
 // RFC 9116. Gia han `Expires` moi nam (cung han voi https://tsumind.com/.well-known/security.txt).
-const SECURITY_TXT = `Contact: https://github.com/tsumind-org/linux-packages/security/advisories/new
-Contact: mailto:security@tsumind.com
+const SECURITY_TXT = `Contact: mailto:security@tsumind.com
 Expires: 2027-11-24T00:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://pkg.tsumind.com/.well-known/security.txt

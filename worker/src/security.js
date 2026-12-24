@@ -13,7 +13,7 @@ const TEN = {
   E7: 'HSTS preload',
   E8: 'SignPath Foundation (ký mã Windows)',
   E9: 'Tín nhiệm mạng / Thông báo Bộ Công Thương',
-  E10: 'SECURITY.md + báo lỗ hổng riêng trên GitHub',
+  E10: 'Kênh báo lỗ hổng riêng',
   AV1: 'VirusTotal (tên miền)',
   AV2: 'Google Safe Browsing',
 };
@@ -59,10 +59,8 @@ h2{margin-top:2rem;font-size:1.15rem}</style>
 <p class="mut">Mọi mục dưới đây có liên kết tới kết quả do bên thứ ba lưu trữ để bạn tự kiểm. Không có liên kết thì không ghi.</p>
 
 <h2 id="bao-lo-hong">Báo lỗ hổng</h2>
-<p>Gửi riêng qua <a href="https://github.com/tsumind-org/linux-packages/security/advisories/new">GitHub Security Advisory</a>
-hoặc thư <a href="mailto:security@tsumind.com">security@tsumind.com</a>. Phản hồi trong 7 ngày. Xin đừng mở issue công khai.
-Chi tiết: <a href="https://github.com/tsumind-org/linux-packages/blob/main/SECURITY.md">SECURITY.md</a> ·
-<a href="/.well-known/security.txt">security.txt</a>.</p>
+<p>Gửi riêng qua thư <a href="mailto:security@tsumind.com">security@tsumind.com</a>. Phản hồi trong 7 ngày. Xin đừng đăng công khai.
+Xem thêm <a href="/.well-known/security.txt">security.txt</a>.</p>
 
 <h2 id="bang-chung">Bằng chứng</h2>
 <div class="cuon"><table><tr><th>Bằng chứng</th><th>Kết quả</th><th>Nguồn, ngày đo</th></tr>

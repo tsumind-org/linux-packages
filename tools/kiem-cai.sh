@@ -11,11 +11,11 @@ kind=$1; base=$2; shift 2
 pkgs=("$@")
 
 # Kho dang phat hanh co the con theo ten tep cu (TMNC-EXCEPTION: truoc lan xuat ban dau tien sau khi doi ten).
-ten_kho() { curl -fsI "$1/tsumind-archive-keyring.gpg" >/dev/null 2>&1 && echo tsumind || echo tsudev; }
+ten_kho() { curl -fsI "$1/tsumind-archive-keyring.gpg" >/dev/null 2>&1 && echo tsumind || echo tsudev; }  # TMNC-EXCEPTION: kho goc cu (NANG_CAP_TU)
 
 # Loi da biet cua goi DONG BANG (products.json dongBang, ADR-0009): khong duoc phat hanh ban sua. Dang "<goi>:<thu vien>".
-#   tsudev-files 2.4.x khong khai bao libxkbcommon; Fedora 45 khong con keo theo. May co giao dien do hoa thuong da co san.
-THIEU_DA_BIET="tsudev-files:libxkbcommon.so.0"
+#   tsudev-files 2.4.x khong khai bao libxkbcommon; Fedora 45 khong con keo theo. May co giao dien do hoa thuong da co san.  # TMNC-EXCEPTION: ten goi da phat hanh
+THIEU_DA_BIET="tsudev-files:libxkbcommon.so.0"  # TMNC-EXCEPTION: ten goi da phat hanh
 
 kiem_goi() {
   local p=$1 exe lib

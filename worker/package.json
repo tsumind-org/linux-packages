@@ -1,5 +1,5 @@
 {
-  "name": "pkg-tsudev-worker",
+  "name": "pkg-tsumind-worker",
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test test/*.test.mjs" }

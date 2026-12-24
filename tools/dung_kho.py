@@ -37,9 +37,9 @@ MAINTAINER = "TsuMIND <contact@tsumind.com>"
 # Kien truc trong package.json -> (deb, rpm)
 ARCH = {"x64": ("amd64", "x86_64"), "arm64": ("arm64", "aarch64")}
 UA = "tsumind-linux-packages/1"
-# Ten tep cong bo truoc khi doi ten: cung noi dung, giu toi khi install.sh va workflow doi xong (docs/PLAN.md LP3).
+# Kho chi xuat ten tep moi; URL ten cu (LP3) do Worker tra bi danh (worker/src/index.js BI_DANH).
 TEN_KHOA = "tsumind-archive-keyring"
-TEN_KHOA_CU = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep khoa da cong bo
+TEP_KHOA_GIT = "tsudev-archive-keyring"  # TMNC-EXCEPTION: ten tep trong keys/ (cong ban quyen bao ve); kho chi xuat ten moi
 
 
 def log(*a: object) -> None:
@@ -101,7 +101,7 @@ def load_manifest(entry: dict, manifest_dir: Path | None) -> dict:
     return json.loads(http_get(url))
 
 
-TEN_GOI = r"tsu[a-z0-9]+(?:-[a-z0-9]+)*"  # slug san pham (tsufiles); ten cu tsudev-* van hop le
+TEN_GOI = r"tsu[a-z0-9]+(?:-[a-z0-9]+)*"  # slug san pham (tsufiles); ten cu tsudev-* van hop le  # TMNC-EXCEPTION: ten goi da phat hanh
 
 
 def validate(m: dict, entry: dict) -> None:
@@ -326,7 +326,7 @@ def build_one(m: dict, p: dict, work: Path, out: Path, nfpm: str) -> None:
     stage = work / f"stage-{p['name']}-{p['version']}-{p['arch']}"
     (stage / "tar").mkdir(parents=True)
     safe_extract(dl, stage / "tar")
-    # `root`: thu muc goc ben trong tar (vd tsudev-files-<tag>-linux-x64/) - noi dung cua no vao /opt/<goi>.
+    # `root`: thu muc goc ben trong tar (vd tsudev-files-<tag>-linux-x64/) - noi dung cua no vao /opt/<goi>.  # TMNC-EXCEPTION: ten goi da phat hanh
     if p.get("root") and not duong_dan_an_toan(p["root"]):
         raise SystemExit(f"{p['asset']}: root khong hop le: {p['root']}")
     root = stage / "tar" / p["root"] if p.get("root") else stage / "tar"
@@ -433,15 +433,15 @@ def rpm_metadata(out: Path, key: str) -> None:
     gpg(key, "--armor", "--detach-sign", "-o", str(md) + ".asc", str(md))
     repo = (f"[tsumind]\nname=TsuMIND\nbaseurl={BASE_URL}/rpm\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\n"
             f"gpgkey={BASE_URL}/{TEN_KHOA}.asc\nmetadata_expire=6h\n")
-    for ten in ("tsumind.repo", "tsudev.repo"):  # TMNC-EXCEPTION: tsudev.repo la ten tep da cong bo
-        (rp / ten).write_text(repo, encoding="utf-8")
+    # Ten cu rpm/tsudev.repo khong con trong kho: Worker tra bi danh toi tsumind.repo (may cai tu truoc).  # TMNC-EXCEPTION: ten tep da cong bo
+    (rp / "tsumind.repo").write_text(repo, encoding="utf-8")
 
 
 def publish_keys(out: Path, key: str) -> None:
     """Khoa cong khai: dung ban da commit o keys/ neu dung la khoa dang ky (giu nguyen tung byte),
     neu khong (CI dung khoa tam) thi xuat tu GNUPGHOME."""
     kd = GOC / "keys"
-    pub = kd / f"{TEN_KHOA_CU}.gpg"
+    pub = kd / f"{TEP_KHOA_GIT}.gpg"
     shown = ""
     if pub.exists():
         shown = subprocess.run(["gpg", "--show-keys", "--with-colons", str(pub)],
@@ -449,10 +449,9 @@ def publish_keys(out: Path, key: str) -> None:
     for duoi, kieu in (("gpg", []), ("asc", ["--armor"])):
         moi = out / f"{TEN_KHOA}.{duoi}"
         if f"fpr:::::::::{key.upper()}:" in shown:
-            shutil.copyfile(kd / f"{TEN_KHOA_CU}.{duoi}", moi)
+            shutil.copyfile(kd / f"{TEP_KHOA_GIT}.{duoi}", moi)
         else:
             run(["gpg", "--batch", "--yes", *kieu, "--export", "-o", str(moi), key])
-        shutil.copyfile(moi, out / f"{TEN_KHOA_CU}.{duoi}")
 
 
 def write_index(out: Path, products: list[dict], fpr: str) -> None:
@@ -463,17 +462,18 @@ def write_index(out: Path, products: list[dict], fpr: str) -> None:
         f"<li><code>{m['name']}</code> - {escape(m['description']['vi'])} (<a href=\"{escape(m['homepage'])}\">{escape(m['homepage'])}</a>){cu(m)}</li>"
         for m in products)
     html = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kho gói TsuMIND</title><style>body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
-code,pre{{font-family:ui-monospace,monospace}}pre{{background:#17171d;padding:1rem;overflow-x:auto;border-radius:8px}}a{{color:#b69cff}}</style>
+<title>Kho gói TsuMIND</title><style>:root{{color-scheme:dark}}body{{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#0b0b0f;color:#e7e7ea}}
+code,pre{{font-family:ui-monospace,monospace}}p code{{overflow-wrap:anywhere}}pre{{background:#17171d;padding:1rem;overflow-x:auto;border-radius:8px}}a{{color:#b69cff}}</style>
 <h1>Kho gói APT / RPM của TsuMIND</h1>
-<p>Vân tay khóa ký: <code>{fpr}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsumind.com/apps">tsumind.com/apps</a>.</p>
+<p>Vân tay khóa ký: <code>{" ".join(fpr[i:i + 4] for i in range(0, len(fpr), 4))}</code>. Hướng dẫn đầy đủ và cách kiểm chứng: <a href="https://tsumind.com/apps">tsumind.com/apps</a>.</p>
 <h2>Debian, Ubuntu, Mint</h2><pre>curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg &gt;/dev/null
 echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list
 sudo apt update &amp;&amp; sudo apt install &lt;tên-gói&gt;</pre>
 <h2>Fedora, RHEL</h2><pre>sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo
 sudo dnf install &lt;tên-gói&gt;</pre>
 <h2>Gói hiện có</h2><ul>{rows}</ul>
-<p>Danh mục máy đọc (website, script cài đặt): <a href="/catalog.json"><code>catalog.json</code></a> - chỉ gồm gói đang có trong kho.</p></html>
+<p>Danh mục máy đọc (website, script cài đặt): <a href="/catalog.json"><code>catalog.json</code></a> - chỉ gồm gói đang có trong kho.</p>
+<footer><p>An toàn: <a href="/security">bằng chứng bảo mật và cách tự kiểm</a> · <a href="/.well-known/security.txt">security.txt</a></p></footer></html>
 """
     (out / "index.html").write_text(html, encoding="utf-8")
 
@@ -523,6 +523,8 @@ def build_catalog(products: list[dict], plan: list[dict], fpr: str) -> dict:
             "command": m["linux"]["command"],
             "commands": [m["linux"]["command"], *m["linux"].get("links", {})],
             "formerNames": m["linux"].get("formerNames", []),
+            # Nen tang Linux tam dung (products.json dongBang, ADR-0009 bo quy uoc): goi van o kho, khong co ban moi.
+            "paused": bool(m.get("dongBang")),
             "arch": sorted(p["arch"] for p in latest),
             "deb": {"arch": sorted(p["deb_arch"] for p in latest),
                     "files": [f"{BASE_URL}/{deb_path(p)}" for p in latest]},
@@ -587,6 +589,8 @@ def collect(args) -> tuple[list[dict], list[dict]]:
         if not wants_linux(m):
             log(f"bo qua {m['name']}: khong khai bao kenh apt/rpm")
             continue
+        # Ghi lai the dong bang de catalog.json danh dau goi tam dung (paused) - phieu HD-0024.
+        m["dongBang"] = e.get("dongBang")
         products.append(m)
         plan += plan_product(m, args.keep, e.get("dongBang"))
     return products, plan
@@ -629,7 +633,7 @@ def cmd_build(args) -> None:
                     build_one(byname[p["name"]], p, work, out, args.nfpm)
                     rebuilt_rpm.append(out / rpm_path(p))
                 except BoCucCu as e:
-                    # Ban CU dong goi theo bo cuc truoc (vd tsudev-files 2.4.0 co filee-cli, khai bao hien tai la
+                    # Ban CU dong goi theo bo cuc truoc (vd tsudev-files 2.4.0 co filee-cli, khai bao hien tai la  # TMNC-EXCEPTION: ten goi da phat hanh
                     # tsufiles-cli tu 2.4.1): khong dung lai duoc theo package.json moi - lay goi DA PHAT HANH, da ky.
                     # Ban moi nhat KHONG bao gio di nhanh nay: no phai khop khai bao hien tai.
                     if p["tag"] == newest[p["name"]] or not all(http_exists(f"{BASE_URL}/{r}") for r in paths):

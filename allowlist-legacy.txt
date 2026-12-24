@@ -13,6 +13,9 @@
 ^\.github/workflows/
 # Cổng kiểm của bộ quy ước (đồng bộ, không sửa tay).
 ^scripts/check-standards.sh:
-# Tên Worker, bucket R2, tệp khoá và gói đã phát hành: siết ở docs/PLAN.md LP3.
-^worker/
-^tools/
+# Tên gói đã phát hành (CHANGELOG) và tuyên bố liên tục khoá ký (nội dung đã ký, không sửa).
+^CHANGELOG.md:
+^docs/key-continuity/
+# Tạo khoá kho: tên tệp khoá đã công bố, thư mục sao lưu ngoại tuyến hiện có, uid khoá (khoá không đổi theo D-18).
+^tools/tao-khoa-gpg-kho.sh:
+# worker/, tools/ còn lại: không còn ngoại lệ cả thư mục (LP3) - dòng nào buộc giữ tên cũ ghi `TMNC-EXCEPTION: <lý do>`.

@@ -4,16 +4,38 @@
 
 ## Chờ chủ dự án
 
+- [OWNER] Phase LP2 mục cuối: PR #55 (job `cong-kiem` trong `ci.yml`: `check-standards.sh` + cổng tên full STRICT) - mọi check xanh trừ
+  `Bảo vệ bản quyền` (chạm `.github/workflows/`, AGENTS.md B.1b) ⇒ chủ sở hữu duyệt bằng `nguyentrangtinhsu` trên GitHub rồi gộp.
+
 - [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
   `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
 
 ## Hàng đợi (làm từ trên xuống)
 
-- [ ] LP3 (chờ WEB-0005 ở website chính), rồi mục cuối LP2 - xem `docs/PLAN.md`.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 04/12/2026 - Phase DUY: nâng cổng bản quyền lên bản chuẩn (PR #44, làn C; rà độc lập opus ĐẠT).
+- 05/12/2026 - PR #54 gộp: bộ quy ước v13.41.0 (ADR-0022 mục 2.5, XD-0008 ủy quyền agent; chủ dự án áp mẫu quyền máy bằng `ap-mau-quyen.py --ghi`).
+
+- 05/12/2026 - Phase LP3 xong: PR #52 gộp qua `duyet-pr.py` làn C (rà độc lập opus ĐẠT). `dung_kho.py` chỉ xuất tên tệp mới; Worker trả bí danh
+  cùng nội dung cho `tsudev-archive-keyring.{gpg,asc}` và `rpm/tsudev.repo`. Duyệt `worker` 47484530613 trước, rồi `xuat-ban` 47484530662
+  (Environment `packages`, `duyet-moi-truong.py --ra-doc-lap`, subagent opus ĐẠT, diff `745189e..3bdb4cd`): bước 5 xoá 3 object tên cũ, sau đó 3 URL cũ
+  vẫn 200 trên `pkg.tsumind.com` và `pkg.tsudev.com`, khoá trùng từng byte; cài thật 8/8. Cổng tên full + STRICT đạt (chưa chạy trong CI - mục cuối LP2).
+  Giữa phiên token `gh` của `tsumind-tsudev` trả 401; chủ dự án đã chạy `gh auth refresh`.
+
+- 05/12/2026 - HD-0025 xong: PR #50 (bộ quy ước v13.38.0) gộp qua `duyet-pr.py` làn B. Duyệt lượt `xuat-ban` 47479495063,
+  Environment `packages`, qua `duyet-moi-truong.py --ra-doc-lap` (subagent opus ĐẠT, diff `25e7c61..7a4d936`), lý do: xuất bản PR #48, #50.
+  Chủ dự án huỷ lượt kẹt 47342270528 (phiếu KN-0025 gửi bộ quy ước). Lượt thành công, cài thật 8/8; `catalog.json` có `paused`.
+
+- 05/12/2026 - HD-0024 xong (PR #48 gộp qua `duyet-pr.py`): `catalog.json` thêm `paused` (true khi có `dongBang`), test `TestCatalog`, README/CHANGELOG; phiếu HD-0026
+  gửi website chính `tsumind-org/tsumind`. Lên production ở lượt `xuat-ban` kế.
+
+- 05/12/2026 - Phase WEB xong: PR #46 gộp (chủ dự án duyệt), lượt `worker` 47467637323 (chủ dự án duyệt, huỷ lượt cũ 47342270622 kẹt hàng đợi).
+  `/security` 200 có "Báo lỗ hổng" trên pkg.tsumind.com và pkg.tsudev.com, HSTS có `preload`, `security.txt` `Policy:` đúng, Observatory A+ 110.
+  Đóng phiếu SEC2, AV1; UI2 đóng phần A. Trang chính mới lên ở lần `xuat-ban` kế.
+
+- 05/12/2026 - Phase WEB (mã): PR #46 trang `/security` + HSTS `preload` + sửa tràn ngang 360px trang chính. Đo 04/12: SSL Labs A+ 4/4,
+  Observatory A+ 110, Scorecard 7, VirusTotal 0/92, Safe Browsing sạch. `tsumind.com` chưa nộp HSTS preload (việc website chính).
 
 - 04/12/2026 - Phase KL xong: lượt ký 47356722974 (Environment `packages`, phiên điều phối duyệt) thành công; thêm
   `docs/key-continuity/linux-packages.json.linux-packages-archive.sig`, `kiem-lien-tuc-khoa.py` thoát 0; gửi phiếu WEB tới website chính.

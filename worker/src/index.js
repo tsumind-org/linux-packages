@@ -1,9 +1,11 @@
-// Worker phuc vu https://pkg.tsumind.com tu bucket R2 `pkg-tsudev` (binding BUCKET).
+// Worker phuc vu https://pkg.tsumind.com tu bucket R2 `pkg-tsudev` (binding BUCKET). // TMNC-EXCEPTION: ten bucket
 //
 // Vi sao can: ten mien tuy chinh cua R2 khong co "tai lieu chi muc" - `/`, `/apt/`, `/rpm/` tra trang 404 cua R2.
 // Worker nay: `/` -> index.html, thu muc -> danh sach sinh tu R2, 404 tieng Viet, header bao mat, CORS cho du lieu
 // cong khai, Range + ETag/If-* chuyen thang cho R2 (apt/dnf tai tiep), goi .deb/.rpm (bat bien) dem o bien Cloudflare.
 // Khong ghi gi vao bucket; chi GET/HEAD/OPTIONS.
+
+import { thanTrangSecurity } from './security.js';
 
 const HTML_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -22,19 +24,27 @@ const TYPES = {
 };
 
 // RFC 9116. Gia han `Expires` moi nam (cung han voi https://tsumind.com/.well-known/security.txt).
-const SECURITY_TXT = `Contact: https://github.com/tsumind-org/linux-packages/security/advisories/new
-Contact: mailto:security@tsumind.com
+const SECURITY_TXT = `Contact: mailto:security@tsumind.com
 Expires: 2027-11-24T00:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://pkg.tsumind.com/.well-known/security.txt
-Policy: https://tsumind.com/security
+Policy: https://pkg.tsumind.com/security
 `;
+
+// Ten tep da cong bo truoc khi doi ten (LP3): khong con trong bucket, tra cung noi dung voi ten moi. May RPM cai tu
+// truoc co /etc/yum.repos.d/tsudev.repo voi gpgkey=.../tsudev-archive-keyring.asc; `dnf clean all` + repo_gpgcheck=1 lam dnf  // TMNC-EXCEPTION: ten tep da cong bo
+// tai lai khoa theo URL nay - 404 la kho cua ho hong im lang. Tra thang (khong 301) de moi trinh tai deu chay.
+const BI_DANH = {
+  'tsudev-archive-keyring.gpg': 'tsumind-archive-keyring.gpg', // TMNC-EXCEPTION: ten tep da cong bo
+  'tsudev-archive-keyring.asc': 'tsumind-archive-keyring.asc', // TMNC-EXCEPTION: ten tep da cong bo
+  'rpm/tsudev.repo': 'rpm/tsumind.repo', // TMNC-EXCEPTION: ten tep da cong bo
+};
 
 // Khoa hop le: chu, so, . _ - + ~ /; khong "..", khong "//", khong bat dau bang "/".
 const KHOA_HOP_LE = /^(?:[A-Za-z0-9._+~-]+\/)*[A-Za-z0-9._+~-]*$/;
 
 function baoMat(h, html) {
-  h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   h.set('X-Frame-Options', 'DENY');
@@ -131,10 +141,17 @@ export async function xuLy(request, env, ctx) {
   try { path = decodeURIComponent(url.pathname); } catch { return trang404(url.pathname); }
   let key = path.replace(/^\/+/, '');
   if (!KHOA_HOP_LE.test(key)) return trang404(path);
+  if (Object.hasOwn(BI_DANH, key)) key = BI_DANH[key];
   if (key === '.well-known/security.txt') {
     return new Response(method === 'HEAD' ? null : SECURITY_TXT, {
       headers: baoMat(new Headers({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' })),
     });
+  }
+
+  if (key === 'security' || key === 'security/') {
+    if (key === 'security/') return new Response(null, { status: 301, headers: baoMat(new Headers({ Location: '/security' })) });
+    const r = traHtml(200, khungHtml('An toàn và bảo mật - pkg.tsumind.com', thanTrangSecurity(esc)), { 'Cache-Control': 'public, max-age=3600' });
+    return method === 'HEAD' ? new Response(null, { status: 200, headers: r.headers }) : r;
   }
 
   // Thu muc: `/` -> index.html; `/x/` -> x/index.html neu co, khong thi danh sach.

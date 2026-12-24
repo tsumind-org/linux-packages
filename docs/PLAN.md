@@ -16,12 +16,16 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 - [x] PR #39 (workflow, README) gộp sau lần xuất bản có tên tệp mới.
 - [x] Đóng PR Dependabot #34 (đã gộp phần nâng action vào PR trên).
 - [x] Chạy `tools/test_dung_kho.py` trong `ci.yml`.
-- [ ] Chạy `check-standards.sh` và cổng tên trong `ci.yml` (sau LP3).
+- [x] Chạy `check-standards.sh` và cổng tên (`NAMING_LEGACY=full NAMING_STRICT=1`) trong `ci.yml`, job `cong-kiem`.
 
 ## Phase LP3 - Dọn tên cũ (sau khi website đổi xong, phiếu WEB-0005)
 
-- [ ] Bỏ `tsudev-archive-keyring.*` và `rpm/tsudev.repo` khỏi kho. Siết `allowlist-legacy.txt`.
-- [ ] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt và bật trong CI.
+- [x] Bỏ `tsudev-archive-keyring.*` và `rpm/tsudev.repo` khỏi kho (`dung_kho.py` chỉ xuất tên mới); Worker trả bí danh cùng nội dung
+      cho ba URL cũ (máy RPM cũ tải lại `gpgkey` sau `dnf clean all`). `keys/` giữ tên tệp (cổng bản quyền bảo vệ). Siết `allowlist-legacy.txt`
+      (bỏ `^worker/`, `^tools/`, từng dòng ghi `TMNC-EXCEPTION`).
+- [x] `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` đạt.
+- [x] Triển khai: lượt `worker` 47484530613 trước, rồi `xuat-ban` 47484530662 (xoá 3 object tên cũ trên R2); 3 URL cũ vẫn 200 trên cả hai host, khoá trùng từng byte.
+- Bật cổng tên trong CI: chuyển sang mục cuối LP2 (`ci.yml`, PR chủ sở hữu duyệt).
 
 ## Phase KL - Tuyên bố liên tục khoá ký (phiếu DP-0005, hạn 18/12/2026)
 
@@ -44,7 +48,11 @@ gói đã phát hành, chỉ Lotus Share có bản mới.
 
 ## Phase WEB - Trang kho (phiếu SEC2, UI2, AV1)
 
-- [ ] Trang `/security`, rà giao diện trang chính, kiểm tên miền trên VirusTotal và Safe Browsing.
+- [x] Đo 04/12/2026: SSL Labs A+ 4/4, Observatory A+ 110, Scorecard 7, BP passing, VirusTotal 0/92, Safe Browsing sạch.
+- [x] Trang `/security` trong Worker (dữ liệu `worker/security/trust.json`, test chặn khuôn sai và ngày đo quá 120 ngày), HSTS `preload`,
+      `security.txt` `Policy:` trỏ về trang; rà giao diện trang chính (sửa tràn ngang 360px), liên kết chân trang.
+- [x] PR #46 gộp, lượt `worker` 47467637323 triển khai; production kiểm theo nội dung trên cả hai tên miền (05/12/2026). Trang chính
+      (liên kết `/security`, hết tràn ngang) đổi ở lần `xuat-ban` kế.
 
 ## Kế hoạch huy hiệu
 

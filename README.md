@@ -72,7 +72,8 @@ thành công: `gh variable set PKG_WORKER --body on` để bật kiểm tên mi�
 
 `https://pkg.tsumind.com/catalog.json` (schema 1) liệt kê **chỉ gói đang có trong kho**: tên, phiên bản mới nhất và
 các bản giữ lại, kiến trúc (`x64`/`arm64`, `deb.arch`, `rpm.arch`), mô tả vi/en, `homepage`, `formerNames`, lệnh
-`install.apt` / `install.dnf`, lệnh đầy đủ kể cả thêm kho (`installFull`), lệnh thêm kho (`setup`) và vân tay khóa ký.
+`install.apt` / `install.dnf`, lệnh đầy đủ kể cả thêm kho (`installFull`), lệnh thêm kho (`setup`) và vân tay khóa ký. `paused: true` đánh dấu gói
+mà nền tảng Linux đang tạm dừng (`dongBang` trong `products.json`): gói vẫn cài được, nhưng không có bản mới.
 Dựng kho tự kiểm `catalog.json` khớp chỉ mục APT và tệp `.rpm` (`dung_kho.py check-catalog`); CI và bước cài thật
 sau xuất bản đọc danh sách gói từ đây.
 

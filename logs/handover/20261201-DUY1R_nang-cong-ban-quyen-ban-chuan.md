@@ -33,4 +33,7 @@ duyệt; LICENSE/NOTICE/chính cổng/cấu hình/workflow cổng không bao gi�
 
 ## Kết quả `linux-packages` (04/12/2026)
 
-Chưa làm: PLAN Phase DUY.
+- Bộ quy ước đã ở `13.29.0` (>= `v10.9.0`), không cần PR đồng bộ riêng.
+- PR riêng: chép nguyên văn 4 tệp bản chuẩn, thêm `doi_ten_duoc_phep` theo `ban-quyen.example.json`, giữ `duong_dan_bao_ve` có `keys/`.
+- Test riêng `keys/` tách sang `scripts/bao-ve-ban-quyen-rieng.test.mjs`, chạy ở `ci.yml`. `node --test` 28/28 đạt; `check-standards.sh` 5d đạt.
+- Gộp theo ADR-0020 (làn C, thay ràng buộc mục 3 của phiếu này).

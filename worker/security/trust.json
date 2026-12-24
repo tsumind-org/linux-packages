@@ -8,7 +8,7 @@
     { "id": "E5", "status": "A+ (4/4 điểm cuối)", "url": "https://www.ssllabs.com/ssltest/analyze.html?d=pkg.tsumind.com&hideResults=on", "measured": "2026-12-04" },
     { "id": "E6", "status": "A+ (110, 12/12)", "url": "https://developer.mozilla.org/en-US/observatory/analyze?host=pkg.tsumind.com", "measured": "2026-12-04" },
     { "id": "E7", "status": "header có preload; tsumind.com chưa nộp danh sách (unknown)", "url": "https://hstspreload.org/?domain=tsumind.com", "measured": "2026-12-04" },
-    { "id": "E10", "status": "nhận báo cáo riêng qua thư security@tsumind.com, phản hồi trong 7 ngày", "url": "https://pkg.tsumind.com/.well-known/security.txt", "measured": "2026-12-04" },
+    { "id": "E10", "status": "nhận báo cáo riêng qua thư security@tsumind.com, phản hồi trong 7 ngày", "url": "https://pkg.tsumind.com/security#bao-lo-hong", "measured": "2026-12-24" },
     { "id": "AV1", "status": "0 / 92 hãng gắn cờ", "url": "https://www.virustotal.com/gui/domain/pkg.tsumind.com/detection", "measured": "2026-12-04" },
     { "id": "AV2", "status": "Không phát hiện nội dung không an toàn", "url": "https://transparencyreport.google.com/safe-browsing/search?url=pkg.tsumind.com", "measured": "2026-12-04" }
   ],

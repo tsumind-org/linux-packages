@@ -5,6 +5,16 @@
 - **Từ**: phiên `TsuGameLabs/tsumind-luyen-go-phim` (26/12/2026) - **Đến**: phiên sau của `tsumind-org/linux-packages`
 - **Ưu tiên**: thường, không có hạn
 
+> **ĐÍNH CHÍNH 26/12/2026 (cùng phiên gửi, chủ dự án uỷ quyền chọn hướng):** Luyện Gõ Phím **ngừng bản máy tính Tauri**
+> (`TsuGameLabs/tsumind-luyen-go-phim` PR #51). Lý do: bộ quy ước >= 13.125.0 bắt cổng cài đặt `APP_INTEGRITY.md` 8.1 mà vỏ cũ chưa có;
+> bản Windows sau này dựng từ mã Flutter (ADR-0002 game-kit 3.1), Linux chưa có kế hoạch. Mục 2 và 3 cũ **bỏ**, thay bằng:
+>
+> 1. `products.json`: gỡ dòng `TsuGameLabs/tsumind-luyen-go-phim-releases` (không thêm gói `tsumind-luyen-go-phim`).
+> 2. Gỡ gói `tsudev-luyen-go-phim` khỏi kho, không cầu nối (chưa có người dùng thật).
+> 3. Tiêu chí xong: kho không còn phục vụ gói nào của Luyện Gõ Phím; CI kho xanh. Không cần báo lại.
+>
+> Các Release cũ ở repo phát hành giữ nguyên, kho chỉ ngừng lấy về.
+
 ## 1. Bối cảnh
 
 Chủ dự án quyết định ngày 26/12/2026 rằng mọi game TsuGameLabs **chưa có người dùng thật**, nên đổi định danh thẳng, không làm bản cầu nối

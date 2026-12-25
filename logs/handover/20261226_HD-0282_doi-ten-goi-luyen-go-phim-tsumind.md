@@ -1,0 +1,48 @@
+# PHIẾU HD-0282 - doi-ten-goi-luyen-go-phim-tsumind
+
+- **Mã phiếu**: HD-0282
+- **Trạng thái**: MỞ
+- **Từ**: phiên `TsuGameLabs/tsumind-luyen-go-phim` (26/12/2026) - **Đến**: phiên sau của `tsumind-org/linux-packages`
+- **Ưu tiên**: thường, không có hạn
+
+## 1. Bối cảnh
+
+Chủ dự án quyết định ngày 26/12/2026 rằng mọi game TsuGameLabs **chưa có người dùng thật**, nên đổi định danh thẳng, không làm bản cầu nối
+(`TsuGameLabs/tsumind-luyen-go-phim` `docs/PLAN.md` mục "Quyết định 26/12/2026", PR #43). Bản máy tính Luyện Gõ Phím vì vậy đổi tên gói
+(B8+B10, PR #44) và phát hành bản mới:
+
+| | Cũ (đang ghim trong `products.json`) | Mới |
+| --- | --- | --- |
+| Tên gói deb/rpm, lệnh chạy, `wmClass` | `tsudev-luyen-go-phim` | `tsumind-luyen-go-phim` |
+| Định danh app | `com.tsudev.luyengophim` | `com.tsumind.luyengophim` |
+| Thẻ phát hành | `v26.11.1201` | `v26.12.2601` |
+| Tệp tar Linux | `tsudev-luyen-go-phim-26.11.1201-linux-x86-64.tar.gz` | `tsumind-luyen-go-phim-26.12.2601-linux-x86-64.tar.gz` |
+
+Release mới: https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.12.2601 (có `SHA256SUMS.txt`). Manifest
+`packaging/package.json` trên `main` của repo phát hành đã có tên mới (commit đồng bộ của `phat-hanh.sh`).
+
+Lưu ý: repo phát hành giờ có cả thẻ APK Android (`v1.0.0`). Đó không phải bản máy tính, và cũng khớp `tagRegex` `^v\d+\.\d+\.\d+`.
+Vì vậy kho nên ghim thẻ bản máy tính (`dongBang`) chứ không lấy "latest".
+
+## 2. Đề xuất việc cần làm
+
+1. `products.json`: dòng `TsuGameLabs/tsumind-luyen-go-phim-releases` đổi `ref` sang commit `main` hiện tại của repo phát hành, đổi
+   `dongBang` sang `v26.12.2601`.
+2. Gỡ gói cũ `tsudev-luyen-go-phim` khỏi kho, không cần gói cầu nối (`Replaces`/`Provides`) vì chưa có người dùng thật. Nếu pipeline
+   cần một bước chuyển tiếp thì phiên kho tự chọn cách gọn nhất.
+3. CI cài thật gói mới trên Ubuntu/Debian/Fedora như các gói khác.
+
+## 3. Tiêu chí xong
+
+- `apt install tsumind-luyen-go-phim` / `dnf install tsumind-luyen-go-phim` cài được và chạy được lệnh `tsumind-luyen-go-phim`.
+- Kho không còn phục vụ `tsudev-luyen-go-phim`.
+- Báo lại phiên `tsumind-luyen-go-phim`: khi kênh chạy thật, phiên đó chuyển `apt`/`rpm` từ `planned` sang `channels` trong `packaging/package.json`.
+
+## 4. Bài học rút ra
+
+Định danh gói chỉ cần cầu nối khi đã có người cài thật. Trước mốc đó thì đổi thẳng, một PR, rẻ hơn nhiều. Nên ghi rõ mốc
+"có người dùng thật đầu tiên" trong PLAN của từng sản phẩm.
+
+## 5. Kết quả (phiên nhận điền)
+
+-

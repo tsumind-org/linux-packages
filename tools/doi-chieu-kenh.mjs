@@ -92,7 +92,7 @@ function ghi(kenh, goi, ketQua, chiTiet = '') {
 }
 
 /** Tên tệp Release dành cho macOS. */
-const TEP_MAC = /(^|[^a-z])(osx|macos|mac|darwin)([^a-z]|$)|\.(dmg|pkg)$/i;
+const TEP_MAC = /(^|[^a-z])(osx|macos|mac|darwin)([^a-z]|$)|\.(dmg|pkg|app\.zip|app\.tar\.gz)$/i;
 
 /** Kiểm một cặp (url tệp Release, sha256 khai báo). `dongBang`: cask khai đóng băng. Trả chuỗi lỗi hoặc null. */
 async function kiemTep(url, sha, dongBang = false) {

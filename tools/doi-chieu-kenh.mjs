@@ -8,6 +8,8 @@
 //   - Scoop (tsumind-org/scoop-bucket): mỗi manifest có `url` + `hash` - url trỏ đúng một tệp của một Release có thật,
 //     hash bằng digest SHA-256 GitHub ghi cho tệp đó, và Release đó là bản MỚI NHẤT của repo app.
 //   - Homebrew (tsumind-org/homebrew-tap): như trên cho từng cặp url/sha256 của cask (nội suy #{version}).
+//     Cask có `livecheck do skip "..."` là đóng băng (macOS tạm dừng, ADR-0009): được đứng ở bản cũ, NHƯNG chỉ khi Release
+//     mới nhất thật sự không có tệp macOS. Có tệp macOS mà cask vẫn đóng băng thì báo lệch.
 //   - APT/RPM (pkg.tsumind.com/catalog.json): `tag` của gói là Release mới nhất của `releaseRepo`, mọi tệp .deb/.rpm
 //     trong `files` trả 200. (Gói deb/rpm được DỰNG LẠI bằng nfpm từ tệp Release đã kiểm sha256 lúc dựng - xem
 //     tools/dung_kho.py build_one - nên sha256 của .deb không so được với tệp Release; ở đây chỉ canh độ trễ.)
@@ -89,8 +91,11 @@ function ghi(kenh, goi, ketQua, chiTiet = '') {
   if (ketQua !== 'OK') loi.push(`${kenh} ${goi}: ${chiTiet}`);
 }
 
-/** Kiểm một cặp (url tệp Release, sha256 khai báo). Trả chuỗi lỗi hoặc null. */
-async function kiemTep(url, sha) {
+/** Tên tệp Release dành cho macOS. */
+const TEP_MAC = /(^|[^a-z])(osx|macos|mac|darwin)([^a-z]|$)|\.(dmg|pkg)$/i;
+
+/** Kiểm một cặp (url tệp Release, sha256 khai báo). `dongBang`: cask khai đóng băng. Trả chuỗi lỗi hoặc null. */
+async function kiemTep(url, sha, dongBang = false) {
   const m = url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/releases\/download\/([^/]+)\/([^#?]+)/);
   if (!m) return `url không phải tệp Release GitHub: ${url}`;
   const [, repoKhai, tag, ten] = m;
@@ -103,6 +108,10 @@ async function kiemTep(url, sha) {
   if (!that) return `GitHub không ghi digest cho ${ten}`;
   if (that !== sha.toLowerCase()) return `sha256 lệch: khai ${sha.slice(0, 12)}…, Release ${that.slice(0, 12)}…`;
   const moi = await latest(repo);
+  if (moi.tag_name !== rel.tag_name && dongBang) {
+    const mac = moi.assets.find((a) => TEP_MAC.test(a.name));
+    return mac ? `cask đóng băng ở ${rel.tag_name} nhưng Release mới nhất ${moi.tag_name} có tệp macOS (${mac.name})` : null;
+  }
   if (moi.tag_name !== rel.tag_name) return `chậm: đang ${rel.tag_name}, Release mới nhất ${moi.tag_name}`;
   return null;
 }
@@ -176,16 +185,17 @@ async function homebrew() {
         .replaceAll('#{version.split("-").first}', version.split('-')[0])
         .replaceAll('#{version.csv.first}', version.split(',')[0])
         .replaceAll('#{version}', version);
+    const dongBang = /livecheck do\s*(?:#[^\n]*\s*)*skip\b/.test(rb);
     const sai = [];
     for (const [tpl, sha] of cap) {
       const u = noi(tpl);
       if (u.includes('#{')) sai.push(`không nội suy được ${tpl}`);
       else {
-        const e = await kiemTep(u, sha);
+        const e = await kiemTep(u, sha, dongBang);
         if (e) sai.push(e);
       }
     }
-    ghi('brew', goi, sai.length ? 'LỆCH' : 'OK', sai.join('; ') || version);
+    ghi('brew', goi, sai.length ? 'LỆCH' : 'OK', sai.join('; ') || (dongBang ? `${version} (đóng băng)` : version));
   }
 }
 

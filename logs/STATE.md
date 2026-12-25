@@ -11,6 +11,8 @@ Không có.
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 25/12/2026 - Đối chiếu kênh gói: cask Homebrew khai đóng băng (`livecheck` có `skip`) không còn bị báo "chậm", trừ khi Release mới nhất có tệp macOS.
+  Trước đó workflow đỏ mỗi ngày vì TsuFiles, Sound Db dừng macOS (ADR-0009).
 - 05/12/2026 - PR #54 gộp: bộ quy ước v13.41.0 (ADR-0022 mục 2.5, XD-0008 ủy quyền agent; chủ dự án áp mẫu quyền máy bằng `ap-mau-quyen.py --ghi`).
 
 - 05/12/2026 - Phase LP3 xong: PR #52 gộp qua `duyet-pr.py` làn C (rà độc lập opus ĐẠT). `dung_kho.py` chỉ xuất tên tệp mới; Worker trả bí danh

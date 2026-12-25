@@ -185,7 +185,8 @@ async function homebrew() {
         .replaceAll('#{version.split("-").first}', version.split('-')[0])
         .replaceAll('#{version.csv.first}', version.split(',')[0])
         .replaceAll('#{version}', version);
-    const dongBang = /livecheck do\s*(?:#[^\n]*\s*)*skip\b/.test(rb);
+    const maCask = rb.split('\n').map((x) => x.trim()).filter((x) => x && !x.startsWith('#'));
+    const dongBang = /^skip\b/.test(maCask[maCask.indexOf('livecheck do') + 1] ?? '') && maCask.includes('livecheck do');
     const sai = [];
     for (const [tpl, sha] of cap) {
       const u = noi(tpl);

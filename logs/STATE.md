@@ -4,11 +4,7 @@
 
 ## Chờ chủ dự án
 
-- [OWNER] Phase LP2 mục cuối: PR #55 (job `cong-kiem` trong `ci.yml`: `check-standards.sh` + cổng tên full STRICT) - mọi check xanh trừ
-  `Bảo vệ bản quyền` (chạm `.github/workflows/`, AGENTS.md B.1b) ⇒ chủ sở hữu duyệt bằng `nguyentrangtinhsu` trên GitHub rồi gộp.
-
-- [OWNER] Phase DUY: PR #44 (nâng cổng bản quyền, làn C) - check xanh, rà độc lập opus ĐẠT; bộ phân loại Claude Code chặn
-  `duyet-pr.py --gop` (`[Undermining Oversight]`) nên chờ chủ dự án duyệt + gộp.
+Không có.
 
 ## Hàng đợi (làm từ trên xuống)
 

@@ -1,7 +1,7 @@
 # PHIẾU HD-0282 - doi-ten-goi-luyen-go-phim-tsumind
 
 - **Mã phiếu**: HD-0282
-- **Trạng thái**: ĐANG LÀM (27/12/2026, máy `vp`) - đã gỡ khỏi `products.json`; chờ chủ dự án duyệt lượt `xuat-ban` để kho công khai bỏ gói
+- **Trạng thái**: HOÀN THÀNH (27/12/2026, máy `vp`)
 - **Từ**: phiên `TsuGameLabs/tsumind-luyen-go-phim` (26/12/2026) - **Đến**: phiên sau của `tsumind-org/linux-packages`
 - **Ưu tiên**: thường, không có hạn
 
@@ -58,3 +58,4 @@ Vì vậy kho nên ghim thẻ bản máy tính (`dongBang`) chứ không lấy "
 - 27/12/2026: gỡ dòng `TsuGameLabs/tsumind-luyen-go-phim-releases` khỏi `products.json`, không thêm gói thay thế (theo đính chính).
 - Khi lượt `xuat-ban` chạy, `tools/day-len-r2.sh` tự xoá `.deb`, `.rpm` của gói khỏi kho. Environment `packages` cần chủ dự án duyệt.
 - Kiểm xong: `https://pkg.tsumind.com/catalog.json` không còn `tsudev-luyen-go-phim`.
+- 27/12/2026: chủ dự án duyệt, lượt `xuat-ban` 52003780914 xanh. Đo lại: `catalog.json` và chỉ mục apt amd64 không còn `tsudev-luyen-go-phim`.

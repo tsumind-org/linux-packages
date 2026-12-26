@@ -5,6 +5,11 @@ entries are dated. Notes for each app version are in the GitHub Releases of that
 
 _Tiếng Việt: thay đổi ảnh hưởng người dùng kho, ghi theo ngày; ghi chú từng phiên bản app nằm ở Release của app đó._
 
+## 27/12/2026
+
+- Removed package: `tsudev-luyen-go-phim`. The desktop version is discontinued, and there is no replacement package. To uninstall it:
+  `sudo apt remove tsudev-luyen-go-phim` or `sudo dnf remove tsudev-luyen-go-phim`.
+
 ## 05/12/2026
 
 - `catalog.json` adds `paused` to each package: `true` when Linux releases of that app are paused (the package stays installable

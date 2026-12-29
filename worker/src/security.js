@@ -5,7 +5,6 @@ import trust from '../security/trust.json' with { type: 'json' };
 
 const TEN = {
   E1: 'OpenSSF Best Practices',
-  E2: 'OpenSSF Scorecard',
   E3: 'Chữ ký kho APT/RPM (OpenPGP)',
   E4: 'security.txt (RFC 9116)',
   E5: 'Qualys SSL Labs',

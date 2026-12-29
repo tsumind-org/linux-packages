@@ -5,6 +5,11 @@ entries are dated. Notes for each app version are in the GitHub Releases of that
 
 _Tiếng Việt: thay đổi ảnh hưởng người dùng kho, ghi theo ngày; ghi chú từng phiên bản app nằm ở Release của app đó._
 
+## 30/12/2026
+
+- `https://pkg.tsumind.com/security` and `security.txt` no longer link to GitHub. Report a vulnerability to `security@tsumind.com`. The OpenSSF
+  Scorecard row was removed because its result page is only addressable by source repository.
+
 ## 27/12/2026
 
 - Removed package: `tsudev-luyen-go-phim`. The desktop version is discontinued, and there is no replacement package. To uninstall it:

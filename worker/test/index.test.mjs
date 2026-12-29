@@ -185,6 +185,14 @@ test('/security co noi dung that, moi bang chung co lien ket kiem chung', async 
   assert.equal(s.headers.get('Location'), '/security');
 });
 
+// ADR-0046: trang nguoi dung thay khong dan toi noi chua ma nguon, ke ca nam trong tham so URL cua ben thu ba.
+test('trang chu, /security, security.txt khong co dia chi GitHub', async () => {
+  for (const p of ['/', '/security', '/.well-known/security.txt']) {
+    const t = decodeURIComponent((await (await goi(p)).text()).replace(/%(?![0-9a-f]{2})/gi, '%25'));
+    assert.doesNotMatch(t, /github\.com/i, p);
+  }
+});
+
 test('security.txt tro Policy toi /security cua kho', async () => {
   const t = await (await goi('/.well-known/security.txt')).text();
   assert.match(t, /^Policy: https:\/\/pkg\.tsumind\.com\/security$/m);

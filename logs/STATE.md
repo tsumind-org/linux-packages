@@ -4,9 +4,7 @@
 
 ## Chờ chủ dự án
 
-- [ ] HD-0248: duyệt Environment `packages` cho lượt `worker` 52636612891 (Environment ký, agent không được duyệt, ADR-0022 mục 2.2.1). Lượt
-  trước 51537857533 (24/12) không được duyệt nên đã bị huỷ, `pkg.tsumind.com` vẫn chạy bản cũ còn 7 địa chỉ GitHub. Duyệt xong: chạy
-  `python3 -I .standards/scripts/quet-lien-ket-web.py pkg.tsumind.com`, phải ĐẠT, rồi đánh dấu mục Deploy ở phiếu.
+Không có.
 
 ## Hàng đợi (làm từ trên xuống)
 
@@ -14,6 +12,7 @@
 ## Đã hoàn thành (mới nhất trên cùng)
 
 - 30/12/2026 - HD-0248: PR #75 gộp, bỏ dòng Scorecard ở `/security` vì liên kết mang địa chỉ kho mã; thêm kiểm thử chặn địa chỉ GitHub.
+  Environment `packages`, run 52636612891: chủ dự án duyệt; `pkg.tsumind.com` quét ĐẠT (3 trang, 0 vi phạm). Còn mục giấy phép (làn C).
 
 - 25/12/2026 - Đối chiếu kênh gói: cask Homebrew khai đóng băng (`livecheck` có `skip`) không còn bị báo "chậm", trừ khi Release mới nhất có tệp macOS.
   Trước đó workflow đỏ mỗi ngày vì TsuFiles, Sound Db dừng macOS (ADR-0009).

@@ -2,7 +2,6 @@
   "$comment": "Nguồn chân lý của https://pkg.tsumind.com/security (phiếu SEC2). Chỉ ghi số đo THẬT kèm liên kết trang kết quả của bên thứ ba + ngày đo. worker/test kiểm khuôn (kiemTrust) trước khi triển khai.",
   "evidence": [
     { "id": "E1", "status": "passing (100%)", "url": "https://www.bestpractices.dev/projects/17474", "measured": "2026-12-04" },
-    { "id": "E2", "status": "7 / 10", "url": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/linux-packages", "measured": "2026-12-04" },
     { "id": "E3", "status": "InRelease, Release.gpg, repomd.xml.asc và từng gói .rpm ký bằng khoá kho; tuyên bố liên tục khoá đã ký", "url": "https://tsumind.com/.well-known/tsumind/key-continuity/linux-packages.json", "measured": "2026-12-04" },
     { "id": "E4", "status": "RFC 9116, hạn 2027-11-24", "url": "https://pkg.tsumind.com/.well-known/security.txt", "measured": "2026-12-04" },
     { "id": "E5", "status": "A+ (4/4 điểm cuối)", "url": "https://www.ssllabs.com/ssltest/analyze.html?d=pkg.tsumind.com&hideResults=on", "measured": "2026-12-04" },

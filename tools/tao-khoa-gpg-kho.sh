@@ -16,7 +16,7 @@ umask 077
 REPO="${REPO:-tsumind-org/linux-packages}"
 ENV_NAME="${ENV_NAME:-packages}"
 KEYHOME="${KEYHOME:-$HOME/.tsudev-pkg-gpg}"
-PUBOUT="${PUBOUT:-$HOME/projects/linux-packages/keys}"
+PUBOUT="${PUBOUT:-$HOME/projects/tsumind-org/linux-packages/keys}"
 UIDSTR="tsudev Package Archive <pkg@tsudev.com>"
 
 [ -e "$KEYHOME/pubring.kbx" ] && { echo "DUNG: $KEYHOME da co khoa. Xoa/doi ten thu muc do neu that su muon tao lai." >&2; exit 1; }
